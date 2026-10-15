@@ -142,11 +142,10 @@ def build_row(r):
         if c not in used and (v or "").strip():
             print(f"  ! {ident}: pominięta kolumna {c!r} = {v.strip()[:40]!r}", file=sys.stderr)
 
-    title = dict(langs("title"))
-    iiif(ident, obj, title.get("pl") or next(iter(title.values()), ident))
+    iiif(ident, obj, {lang: [v] for lang, v in langs("title")} or {"none": [ident]})
 
 
-def iiif(ident, obj, label):
+def iiif(ident, obj, label):  # label = mapa języków IIIF, np. {"pl": ["…"], "en": ["…"]}
     images = sorted(p for p in (SCANS / ident).glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".tif", ".tiff", ".png"})
     if not images:
         return
@@ -178,8 +177,8 @@ def iiif(ident, obj, label):
     manifest = {
         "@context": "http://iiif.io/api/presentation/3/context.json",
         "id": f"{base}/manifest.json", "type": "Manifest",
-        "label": {"pl": [label]},
-        "homepage": [{"id": obj.value, "type": "Text", "label": {"pl": ["Rekord w katalogu"]}, "format": "text/html"}],
+        "label": label,
+        "homepage": [{"id": obj.value, "type": "Text", "label": {"pl": ["Rekord w katalogu"], "en": ["Catalogue record"], "fr": ["Notice du catalogue"]}, "format": "text/html"}],
         "seeAlso": [{"id": obj.value + ".ttl", "type": "Dataset", "format": "text/turtle"}],
         "thumbnail": [{"id": f"{base}/thumb.jpg", "type": "Image", "format": "image/jpeg"}],
         "items": canvases,

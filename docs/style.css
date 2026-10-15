@@ -48,6 +48,8 @@ h1, h2, h3 { margin: 0; line-height: 1.05; }
 .site-nav a { display: flex; align-items: center; padding: 0 20px; border-left: 1px solid var(--line); text-decoration: none; font: 600 .88rem var(--ui); }
 .site-nav a[aria-current] { background: var(--ink); color: var(--paper); }
 .site-nav a:hover:not([aria-current]) { background: var(--plate); color: inherit; }
+.site-nav a.lang { padding: 0 10px; font-size: .78rem; letter-spacing: .04em; }
+.site-nav a.lang + a.lang { border-left-color: transparent; }
 
 /* hero: typografia jako główny element */
 .hero { border-bottom: 1px solid var(--line); background: var(--plate); }

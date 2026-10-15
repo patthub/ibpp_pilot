@@ -5,6 +5,12 @@
  "label": {
   "pl": [
    "Olga Boznańska"
+  ],
+  "en": [
+   "Olga Boznańska"
+  ],
+  "fr": [
+   "Olga Boznańska"
   ]
  },
  "homepage": [
@@ -14,6 +20,12 @@
    "label": {
     "pl": [
      "Rekord w katalogu"
+    ],
+    "en": [
+     "Catalogue record"
+    ],
+    "fr": [
+     "Notice du catalogue"
     ]
    },
    "format": "text/html"

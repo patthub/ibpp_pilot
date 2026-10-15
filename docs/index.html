@@ -3,43 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zbiory cyfrowe – Instytut Biblioteka Polska w Paryżu</title>
-<meta name="description" content="Zbiory cyfrowe Instytutu Biblioteka Polska w Paryżu: katalog obiektów ze skanami IIIF i otwartymi danymi.">
-<link rel="stylesheet" href="style.css?v=3">
+<title data-i18n="homeTitle">Zbiory cyfrowe – Instytut Biblioteka Polska w Paryżu</title>
+<meta name="description" data-i18n-attr="content:metaDesc" content="Zbiory cyfrowe Instytutu Biblioteka Polska w Paryżu: katalog obiektów ze skanami IIIF i otwartymi danymi.">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a href="./" class="wordmark"><img src="img/logo-ibpp.png" alt="Instytut Biblioteka Polska w Paryżu" width="166" height="64"></a>
-  <nav class="site-nav"><a href="./" aria-current="page">Zbiory</a><a href="sparql.html">Dane otwarte</a></nav>
+  <a href="./" class="wordmark"><img src="img/logo-ibpp.png" data-i18n-attr="alt:inst" alt="Instytut Biblioteka Polska w Paryżu" width="166" height="64"></a>
+  <nav class="site-nav"><a href="./" aria-current="page"><span data-i18n="navCollections">Zbiory</span></a><a href="sparql.html"><span data-i18n="navOpenData">Dane otwarte</span></a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <p class="label">Zbiory cyfrowe</p>
-  <h1>Instytut Biblioteka Polska w Paryżu<span>.</span></h1>
+  <p class="label" data-i18n="digital">Zbiory cyfrowe</p>
+  <h1 data-i18n-html="heroH1">Instytut Biblioteka Polska w Paryżu<span>.</span></h1>
   <div class="hero-meta">
-    <p>Rzeźby, rękopisy, fotografie i dzieła sztuki z kolekcji Instytutu: skany w wysokiej rozdzielczości (IIIF) i otwarte dane.</p>
+    <p data-i18n="heroText">Rzeźby, rękopisy, fotografie i dzieła sztuki z kolekcji Instytutu: skany w wysokiej rozdzielczości (IIIF) i otwarte dane.</p>
     <p class="label" id="stats"></p>
   </div>
   <form role="search" class="search">
-    <label for="q" class="label" hidden>Szukaj w zbiorach</label>
-    <input type="search" id="q" name="q" placeholder="Szukaj: tytuł, twórca, temat, materiał, sygnatura" aria-label="Szukaj w zbiorach">
-    <button class="btn">Szukaj</button>
+    <label for="q" class="label" hidden data-i18n="searchLabel">Szukaj w zbiorach</label>
+    <input type="search" id="q" name="q" data-i18n-attr="placeholder:searchPlaceholder,aria-label:searchLabel" placeholder="Szukaj: tytuł, twórca, temat, materiał, sygnatura" aria-label="Szukaj w zbiorach">
+    <button class="btn" data-i18n="search">Szukaj</button>
   </form>
 </div></section>
 
 <main class="wrap results-layout">
-  <aside class="facets" aria-label="Filtry">
-    <h2 class="label">Zawęź wyniki</h2>
+  <aside class="facets" data-i18n-attr="aria-label:narrow" aria-label="Filtry">
+    <h2 class="label" data-i18n="narrow">Zawęź wyniki</h2>
     <div id="facets"></div>
   </aside>
   <section class="results" aria-labelledby="count">
     <div class="results-head">
-      <h1 id="count">Wczytywanie…</h1>
-      <label class="label">Sortuj
+      <h1 id="count" data-i18n="loading">Wczytywanie…</h1>
+      <label class="label"><span data-i18n="sort">Sortuj</span>
         <select id="sort">
-          <option value="title">Tytuł A–Z</option>
-          <option value="date">Data powstania</option>
-          <option value="id">Sygnatura</option>
+          <option value="title" data-i18n="sortTitle">Tytuł A–Z</option>
+          <option value="date" data-i18n="sortDate">Data powstania</option>
+          <option value="id" data-i18n="sortId">Sygnatura</option>
         </select>
       </label>
     </div>
@@ -51,13 +51,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <div><strong>Instytut Biblioteka Polska w Paryżu</strong>Bibliothèque Polonaise de Paris</div>
-    <ul><li><a href="./">Zbiory</a></li><li><a href="sparql.html">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl">Pobierz dane (Turtle)</a></li></ul>
-    <p>Wersja pilotażowa. Obrazy udostępniane w standardzie <a href="https://iiif.io" target="_blank" rel="noopener">IIIF</a>, metadane jako Linked Open Data.</p>
+    <ul><li><a href="./" data-i18n="navCollections">Zbiory</a></li><li><a href="sparql.html" data-i18n="footerSparql">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl" data-i18n="footerDownload">Pobierz dane (Turtle)</a></li></ul>
+    <p data-i18n-html="footerNote">Wersja pilotażowa. Obrazy udostępniane w standardzie <a href="https://iiif.io" target="_blank" rel="noopener">IIIF</a>, metadane jako Linked Open Data.</p>
   </div>
 </footer>
 
-<script src="sparql-local.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="sparql-local.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script>
 const P = new URLSearchParams(location.search);
 const q = (P.get("q") || "").trim();
@@ -69,27 +69,28 @@ document.getElementById("sort").value = sort;
 const iri = v => (v && /^https?:\/\/[^\s<>"{}|\\^`]+$/.test(v) ? v : null);
 const FACETS = {
   scan: {
-    title: "Dostępność", value: P.get("scan") === "1" ? "1" : null,
+    title: t("facetScan"), value: P.get("scan") === "1" ? "1" : null,
     filter: () => `?s schema:associatedMedia [] .`,
-    facet: `?s schema:associatedMedia [] . BIND("1" AS ?v)`, label: () => "Ze skanem",
+    facet: `?s schema:associatedMedia [] . BIND("1" AS ?v)`, label: () => t("withScan"),
   },
   type: {
-    title: "Rodzaj", value: iri(P.get("type")),
+    title: t("facetType"), value: iri(P.get("type")),
     filter: v => `?s a <${v}> .`,
     facet: `?s a ?v .`, label: r => typeLabel(r.v),
   },
   creator: {
-    title: "Twórca", value: iri(P.get("creator")),
+    title: t("facetCreator"), value: iri(P.get("creator")),
     filter: v => `?s schema:creator <${v}> .`,
     facet: `?s schema:creator ?v . ${labelOf("?v", "vl")}`, label: r => r.vl,
   },
   material: {
-    title: "Materiał", value: P.get("material"),
+    title: t("facetMaterial"), value: P.get("material"),
     filter: v => `?s schema:material ?fm FILTER(STR(?fm) = ${JSON.stringify(v)})`,
-    facet: `?s schema:material ?v FILTER(LANGMATCHES(LANG(?v), "pl"))`, label: r => r.v,
+    // materiał w wybranym języku; obiekt bez tłumaczenia pokazuje polski
+    facet: `?s schema:material ?v FILTER(LANGMATCHES(LANG(?v), "${LANG}") || (LANGMATCHES(LANG(?v), "pl") && NOT EXISTS { ?s schema:material ?x FILTER(LANGMATCHES(LANG(?x), "${LANG}")) }))`, label: r => r.v,
   },
   decade: {
-    title: "Okres powstania", value: /^\d{4}$/.test(P.get("decade") || "") ? P.get("decade") : null,
+    title: t("facetDecade"), value: /^\d{4}$/.test(P.get("decade") || "") ? P.get("decade") : null,
     filter: v => `?s schema:dateCreated ?fd FILTER(SUBSTR(STR(?fd), 1, 3) = "${v.slice(0, 3)}")`,
     facet: `?s schema:dateCreated ?fd FILTER(REGEX(STR(?fd), "^[0-9]{4}")) BIND(CONCAT(SUBSTR(STR(?fd), 1, 3), "0") AS ?v)`,
     label: r => `${r.v}–${Number(r.v) + 9}`,
@@ -147,16 +148,16 @@ document.getElementById("sort").onchange = e => {
   ].filter(Boolean);
   const active = document.getElementById("active");
   active.hidden = !chips.length;
-  active.innerHTML = chips.join("") + (chips.length > 1 ? `<a class="reset" href="./">Wyczyść wszystko</a>` : "");
+  active.innerHTML = chips.join("") + (chips.length > 1 ? `<a class="reset" href="./">${esc(t("clearAll"))}</a>` : "");
 
   const [st] = await sparql(`SELECT (COUNT(DISTINCT ?s) AS ?n) (COUNT(DISTINCT ?m) AS ?m) WHERE { ?s schema:identifier [] OPTIONAL { ?s schema:associatedMedia ?m } }`);
-  document.getElementById("stats").textContent = `${st.n} ${plural(+st.n, "obiekt", "obiekty", "obiektów")} · ${st.m} ${plural(+st.m, "skan", "skany", "skanów")} IIIF`;
+  document.getElementById("stats").textContent = `${count(+st.n, "object")} · ${count(+st.m, "scan")} IIIF`;
   const n = rows.length;
-  document.getElementById("count").textContent = `${n}${n === 200 ? "+" : ""} ${plural(n, "obiekt", "obiekty", "obiektów")}`;
+  document.getElementById("count").textContent = `${n}${n === 200 ? "+" : ""} ${t("object", n)}`;
   document.getElementById("results").innerHTML = n
     ? rows.map(card).join("")
-    : `<li class="empty">Brak wyników. Zmień zapytanie albo <a href="./">wyczyść filtry</a>.</li>`;
-})().catch(e => (document.getElementById("count").textContent = "Błąd: " + e.message));
+    : `<li class="empty">${t("noResults")}</li>`;
+})().catch(e => (document.getElementById("count").textContent = t("error") + ": " + e.message));
 </script>
 </body>
 </html>

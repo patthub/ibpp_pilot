@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instytut Biblioteka Polska w Paryżu</title>
-<link rel="stylesheet" href="style.css?v=3">
+<title data-i18n="inst">Instytut Biblioteka Polska w Paryżu</title>
+<link rel="stylesheet" href="style.css?v=4">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a href="./" class="wordmark"><img src="img/logo-ibpp.png" alt="Instytut Biblioteka Polska w Paryżu" width="166" height="64"></a>
-  <nav class="site-nav"><a href="./">Zbiory</a><a href="sparql.html">Dane otwarte</a></nav>
+  <a href="./" class="wordmark"><img src="img/logo-ibpp.png" data-i18n-attr="alt:inst" alt="Instytut Biblioteka Polska w Paryżu" width="166" height="64"></a>
+  <nav class="site-nav"><a href="./"><span data-i18n="navCollections">Zbiory</span></a><a href="sparql.html"><span data-i18n="navOpenData">Dane otwarte</span></a></nav>
 </div></header>
 <div class="record-top"><div class="wrap">
-  <nav class="crumbs" aria-label="Ścieżka"><a href="./">Zbiory</a> / <span id="crumb"></span></nav>
+  <nav class="crumbs" data-i18n-attr="aria-label:crumbs" aria-label="Ścieżka"><a href="./" data-i18n="navCollections">Zbiory</a> / <span id="crumb"></span></nav>
   <form role="search" class="search small" action="./">
-    <input type="search" name="q" placeholder="Szukaj w zbiorach" aria-label="Szukaj w zbiorach">
-    <button class="btn">Szukaj</button>
+    <input type="search" name="q" data-i18n-attr="placeholder:searchLabel,aria-label:searchLabel" placeholder="Szukaj w zbiorach" aria-label="Szukaj w zbiorach">
+    <button class="btn" data-i18n="search">Szukaj</button>
   </form>
 </div></div>
 
@@ -28,24 +28,24 @@
     <div class="meta-row label" id="metarow"></div>
   </div>
 
-  <section class="viewer-band" id="stage" hidden aria-label="Skan"><div class="wrap">
+  <section class="viewer-band" id="stage" hidden data-i18n-attr="aria-label:scanAria" aria-label="Skan"><div class="wrap">
     <div id="viewer"></div>
     <div class="viewer-bar">
-      <nav id="viewer-tabs" aria-label="Wybór viewera"></nav>
-      <a class="label" id="manifest-link" target="_blank" rel="noopener">Manifest IIIF ↗</a>
+      <nav id="viewer-tabs" data-i18n-attr="aria-label:viewerChoice" aria-label="Wybór viewera"></nav>
+      <a class="label" id="manifest-link" target="_blank" rel="noopener" data-i18n="manifestLink">Manifest IIIF ↗</a>
     </div>
   </div></section>
 
   <div class="wrap">
     <div class="record-body" id="record-body">
       <div class="record-main">
-        <section class="block" id="desc-block"><h2 class="label">Opis</h2><p class="lead" id="lead"></p></section>
-        <section class="block" id="facts-block"><h2 class="label">Szczegóły</h2><dl class="details" id="facts"></dl></section>
+        <section class="block" id="desc-block"><h2 class="label" data-i18n="description">Opis</h2><p class="lead" id="lead"></p></section>
+        <section class="block" id="facts-block"><h2 class="label" data-i18n="details">Szczegóły</h2><dl class="details" id="facts"></dl></section>
       </div>
       <aside class="record-side">
-        <section class="block" id="cite-block" hidden><h2 class="label">Jak cytować</h2><p class="cite" id="cite"></p><button class="btn-line" id="copy-cite" type="button">Kopiuj cytowanie</button></section>
-        <section class="block"><h2 class="label">Identyfikatory i dane</h2><ul class="links" id="ids"></ul></section>
-        <section class="block" id="ext-block" hidden><h2 class="label">Zobacz też</h2><ul class="links" id="ext"></ul></section>
+        <section class="block" id="cite-block" hidden><h2 class="label" data-i18n="howToCite">Jak cytować</h2><p class="cite" id="cite"></p><button class="btn-line" id="copy-cite" type="button" data-i18n="copyCite">Kopiuj cytowanie</button></section>
+        <section class="block"><h2 class="label" data-i18n="idsData">Identyfikatory i dane</h2><ul class="links" id="ids"></ul></section>
+        <section class="block" id="ext-block" hidden><h2 class="label" data-i18n="seeAlso">Zobacz też</h2><ul class="links" id="ext"></ul></section>
       </aside>
     </div>
 
@@ -53,12 +53,12 @@
     <div id="inverse"></div>
 
     <section class="section" id="graph-section">
-      <div class="section-head"><h2 class="display">Powiązania</h2><span class="label">Graf wiedzy</span></div>
-      <div id="graph" aria-label="Graf powiązań"></div>
+      <div class="section-head"><h2 class="display" data-i18n="related">Powiązania</h2><span class="label" data-i18n="knowledgeGraph">Graf wiedzy</span></div>
+      <div id="graph" data-i18n-attr="aria-label:graphAria" aria-label="Graf powiązań"></div>
     </section>
 
     <details class="triples">
-      <summary>Wszystkie dane rekordu (RDF)</summary>
+      <summary data-i18n="allData">Wszystkie dane rekordu (RDF)</summary>
       <table id="triples"></table>
     </details>
   </div>
@@ -67,13 +67,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <div><strong>Instytut Biblioteka Polska w Paryżu</strong>Bibliothèque Polonaise de Paris</div>
-    <ul><li><a href="./">Zbiory</a></li><li><a href="sparql.html">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl">Pobierz dane (Turtle)</a></li></ul>
-    <p>Wersja pilotażowa. Obrazy udostępniane w standardzie <a href="https://iiif.io" target="_blank" rel="noopener">IIIF</a>, metadane jako Linked Open Data.</p>
+    <ul><li><a href="./" data-i18n="navCollections">Zbiory</a></li><li><a href="sparql.html" data-i18n="footerSparql">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl" data-i18n="footerDownload">Pobierz dane (Turtle)</a></li></ul>
+    <p data-i18n-html="footerNote">Wersja pilotażowa. Obrazy udostępniane w standardzie <a href="https://iiif.io" target="_blank" rel="noopener">IIIF</a>, metadane jako Linked Open Data.</p>
   </div>
 </footer>
 
-<script src="sparql-local.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="sparql-local.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script>
 // pokazane gdzie indziej niż w „Szczegółach”
 const HIDDEN = new Set(["rdf:type", "schema:name", "schema:description", "schema:associatedMedia", "schema:thumbnailUrl", "schema:identifier", "owl:sameAs"]);
@@ -85,6 +85,7 @@ const VIEWERS = {
     show: (el, manifest) => Mirador.viewer({
       id: el.id,
       windows: [{ manifestId: manifest }],
+      language: LANG,
       window: { allowClose: false, allowMaximize: false, defaultSideBarPanel: "info", sideBarOpenByDefault: false },
       workspaceControlPanel: { enabled: false },
     }),
@@ -113,7 +114,7 @@ const $ = id => document.getElementById(id);
 const permalink = location.origin + location.pathname + "?id=" + encodeURIComponent(local);
 
 (async () => {
-  if (/[<>"{}|\\^`\s]/.test(uri)) throw new Error("niepoprawny identyfikator"); // uri trafia do zapytania
+  if (/[<>"{}|\\^`\s]/.test(uri)) throw new Error(t("errInvalid")); // uri trafia do zapytania
 
   const [out, inc, more] = await Promise.all([
     sparql(`SELECT ?p ?o (SAMPLE(?l) AS ?ol) WHERE { <${uri}> ?p ?o ${labelOf("?o", "l")} } GROUP BY ?p ?o ORDER BY ?p`),
@@ -121,7 +122,7 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
     // inne obiekty tego samego twórcy
     sparql(`SELECT ?s ?by ${CARD_VARS} WHERE { <${uri}> schema:creator ?by . ?s schema:creator ?by ; schema:identifier [] . FILTER(?s != <${uri}>) ${CARD_WHERE} } GROUP BY ?s ?by ORDER BY DESC(BOUND(?thumb)) ?id LIMIT 12`),
   ]);
-  if (!out.length && !inc.length) throw new Error("nie ma takiego zasobu");
+  if (!out.length && !inc.length) throw new Error(t("errMissing"));
   const by = Object.groupBy(out, r => curie(r.p));
   const text = p => pickLang(by[p] || []).map(r => r.o);
 
@@ -132,13 +133,13 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   const creators = by["schema:creator"] || [];
   const date = text("schema:dateCreated")[0];
   const manifest = by["schema:associatedMedia"]?.[0]?.o;
-  $("kind").textContent = sig ? "Obiekt" : kind;
-  $("crumb").textContent = kind || "Rekord";
+  $("kind").textContent = sig ? t("kindObject") : kind;
+  $("crumb").textContent = kind || t("record");
   $("title").textContent = title;
-  document.title = `${title} – Instytut Biblioteka Polska w Paryżu`;
+  document.title = `${title} – ${t("inst")}`;
   $("byline").innerHTML = creators.map(r => link(r.o, r.ol)).join(", ");
-  $("metarow").innerHTML = [kind, sig && `sygn. ${sig}`, date, manifest && "Skan IIIF"].filter(Boolean)
-    .map(t => `<span${t === "Skan IIIF" ? ' class="hot"' : ""}>${esc(t)}</span>`).join("");
+  $("metarow").innerHTML = [kind, sig && `${t("sig")} ${sig}`, date, manifest && t("scanBadge")].filter(Boolean)
+    .map(s => `<span${s === t("scanBadge") ? ' class="hot"' : ""}>${esc(s)}</span>`).join("");
 
   // opis i szczegóły: pola w ustalonej kolejności, potem wszystko, czego nie przewidziano
   const lead = text("schema:description")[0];
@@ -157,20 +158,20 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   if (sig) {
     const material = text("schema:material")[0];
     const cite = [creators.map(r => r.ol).join(", "), title, date, material].filter(Boolean).join(", ")
-      + `. Instytut Biblioteka Polska w Paryżu, sygn. ${sig}. ${permalink}`;
+      + `. ${t("inst")}, ${t("sig")} ${sig}. ${permalink}`;
     $("cite").textContent = cite;
     $("cite-block").hidden = false;
-    $("copy-cite").onclick = async e => { await navigator.clipboard.writeText(cite); e.target.textContent = "Skopiowano"; };
+    $("copy-cite").onclick = async e => { await navigator.clipboard.writeText(cite); e.target.textContent = t("copied"); };
   }
 
   // identyfikatory i dane otwarte
   const FORMATS = [["Turtle", "ttl", "text/turtle"], ["JSON-LD", "jsonld", "application/ld+json"], ["RDF/XML", "rdf", "application/rdf+xml"]];
   $("ids").innerHTML = [
-    sig && `<li><span>Sygnatura</span><span class="sig">${esc(sig)}</span></li>`,
+    sig && `<li><span>${esc(t("shelfmark"))}</span><span class="sig">${esc(sig)}</span></li>`,
     `<li><span>URI</span><span class="sig">${esc(uri)}</span></li>`,
-    manifest && `<li><span>IIIF</span><a href="${esc(manifest)}" target="_blank" rel="noopener">Manifest ↗</a></li>`,
-    `<li><span>Pobierz</span><span id="formats">${FORMATS.map(([name, ext, mime]) => `<a href="#" data-ext="${ext}" data-mime="${mime}">${name}</a>`).join(" · ")}</span></li>`,
-    `<li><span>Zapytania</span><a href="sparql.html">SPARQL</a></li>`,
+    manifest && `<li><span>IIIF</span><a href="${esc(manifest)}" target="_blank" rel="noopener">${esc(t("manifest"))}</a></li>`,
+    `<li><span>${esc(t("download"))}</span><span id="formats">${FORMATS.map(([name, ext, mime]) => `<a href="#" data-ext="${ext}" data-mime="${mime}">${name}</a>`).join(" · ")}</span></li>`,
+    `<li><span>${esc(t("queries"))}</span><a href="sparql.html">SPARQL</a></li>`,
   ].filter(Boolean).join("");
   $("formats").onclick = async e => {
     const a = e.target.closest("a");
@@ -189,7 +190,7 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   $("more").innerHTML = Object.values(Object.groupBy(more, r => r.by)).map(rows => {
     const who = creators.find(c => c.o === rows[0].by);
     return `<section class="section">
-      <div class="section-head"><h2 class="display">Więcej: ${esc(who?.ol || "")}</h2><a class="label" href="./?creator=${encodeURIComponent(rows[0].by)}">Wszystkie →</a></div>
+      <div class="section-head"><h2 class="display">${esc(t("more") + (who?.ol || ""))}</h2><a class="label" href="./?creator=${encodeURIComponent(rows[0].by)}">${esc(t("all"))}</a></div>
       <ul class="grid strip">${rows.map(card).join("")}</ul>
     </section>`;
   }).join("");
@@ -197,7 +198,7 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   // co wskazuje na ten rekord (dzieła osoby, obiekty w kolekcji…)
   $("inverse").innerHTML = Object.entries(Object.groupBy(inc, r => curie(r.p))).map(([p, rows]) => `
     <section class="section">
-      <div class="section-head"><h2 class="display">${esc(INVERSE[p] || "Powiązane")}</h2><span class="label">${rows.length} ${plural(rows.length, "obiekt", "obiekty", "obiektów")}</span></div>
+      <div class="section-head"><h2 class="display">${esc(INVERSE[p] || t("relatedDefault"))}</h2><span class="label">${count(rows.length, "object")}</span></div>
       <ul class="grid">${rows.map(card).join("")}</ul>
     </section>`).join("");
 
@@ -218,7 +219,7 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
     // awaria viewera (np. CDN) nie może zabrać ze sobą reszty strony
     new Promise((ok, fail) => document.head.append(Object.assign(document.createElement("script"), { src: v.js, onload: ok, onerror: fail })))
       .then(() => v.show(el, manifest))
-      .catch(() => (el.innerHTML = `<p class="empty">Nie udało się wczytać viewera ${v.name}. <a href="${esc(manifest)}">Manifest IIIF</a></p>`));
+      .catch(() => (el.innerHTML = `<p class="empty">${esc(t("viewerFail"))} ${v.name}. <a href="${esc(manifest)}">${esc(t("manifestLink"))}</a></p>`));
   }
 
   // graf sąsiedztwa: węzły = IRI (literały są w szczegółach)
@@ -246,7 +247,7 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
     ],
   });
   cy.on("tap", "node", e => { const id = e.target.id(); if (id !== uri) id.startsWith(BASE) ? (location.href = href(id)) : window.open(id); });
-})().catch(e => ($("title").textContent = "Błąd: " + e.message));
+})().catch(e => ($("title").textContent = t("error") + ": " + e.message));
 </script>
 </body>
 </html>

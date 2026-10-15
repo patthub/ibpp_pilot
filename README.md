@@ -21,4 +21,6 @@ git add docs && git commit -m "dane" && git push   # Pages publikuje docs/ po pu
 
 Podgląd lokalny: `python3 -m http.server -d docs` albo `.venv/bin/python server.py`.
 
+Języki interfejsu (PL/EN/FR, `?lang=`): słownik `I18N` w `docs/app.js`; w HTML teksty oznaczone `data-i18n`. Metadane biorą język z tagów `@pl/@en/@fr` w danych, a gdy tłumaczenia brak, pokazują kolejny język.
+
 Po zmianie `style.css`, `app.js` lub `sparql-local.js` podbij `?v=` w odnośnikach w `docs/*.html` (GitHub Pages trzyma pliki w cache 10 min).
