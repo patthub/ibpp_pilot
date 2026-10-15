@@ -7,7 +7,8 @@
     const ox = await import("https://cdn.jsdelivr.net/npm/oxigraph@0.5.11/web.js");
     await ox.default();
     const store = new ox.Store();
-    store.load(await (await realFetch("data/objects.ttl")).text(), { format: "text/turtle" });
+    // no-cache = pytaj serwer o zmiany (ETag); bez tego po aktualizacji danych przeglądarka pokazuje stare
+    store.load(await (await realFetch("data/objects.ttl", { cache: "no-cache" })).text(), { format: "text/turtle" });
     return store;
   })();
 
