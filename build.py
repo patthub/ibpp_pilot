@@ -1,6 +1,9 @@
 """CSV + skany → docs/data/objects.ttl + statyczne IIIF w docs/iiif/.
 
-  .venv/bin/python build.py "Bolesław Biegas - pilot.csv"
+  .venv/bin/python build.py "Bolesław Biegas - pilot.csv" "…(GM).csv"
+
+Kilka plików CSV: rekordy łączone po sygnaturze, niepuste pola z późniejszego pliku wygrywają.
+Format pilota (kolumny title_PL/_EN/_FR) albo LIDO/EDM od GM (jedna kolumna „PL: … | EN: … | FR: …”).
 
 Skany: scans/<identifier>/*.jpg|tif (kolejność alfabetyczna = kolejność ujęć).
 Kafle IIIF (level 0) robi libvips: `brew install vips` / `apt install libvips-tools`.
@@ -24,13 +27,20 @@ IIIF_DIR = ROOT / "docs" / "iiif"
 SCANS = ROOT / "scans"
 
 S, OWL, RDF = "http://schema.org/", "http://www.w3.org/2002/07/owl#", "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+DCT = "http://purl.org/dc/terms/"
+# ponytail: schema.org nie ma inskrypcji ani lokalizacji obiektu; własne właściwości, Linked Art/CIDOC gdy potrzebna interoperacyjność
+VOC = BASE.replace("/id/", "/vocab#")  # = bppv w app.js
 XSD = "http://www.w3.org/2001/XMLSchema#"
 LANGS = ("PL", "EN", "FR")
 # objectType_EN → klasa schema.org; ponytail: dopisywać przy nowych typach, reszta = CreativeWork
 TYPES = {"Sculpture": "Sculpture", "Painting": "Painting", "Photograph": "Photograph", "Manuscript": "Manuscript", "Book": "Book", "Map": "Map"}
 # dane robocze / magazynowe, świadomie niepublikowane
 INTERNAL = {"No", "masterFile", "accessFile", "digitisationDate", "operator", "notes", "currentLocation_dates",
-            *(f"{c}_{L}" for c in ("workflowStatus", "location", "currentLocation") for L in LANGS)}
+            "KB / obiekt", "storageLocation", "edmType", "weight", "workflowStatus",
+            "creatorRole_PL", "creatorRole_EN", "creatorRole_FR",  # ponytail: wszędzie „rzeźbiarz”; schema:Role, gdy role będą różne
+            *(f"{c}_{L}" for c in ("workflowStatus", "location") for L in LANGS)}
+# „nie wiadomo” w plikach od katalogujących = puste pole
+NO_DATA = re.compile(r"(brak danych( w źródłach)?|no data|données non disponibles)", re.I)
 
 triples = {}  # dict jako uporządkowany set
 
@@ -57,7 +67,7 @@ def entity(path, cls, labels, same_as=()):
     n = NamedNode(BASE + path)
     add(n, RDF + "type", NamedNode(S + cls))
     for lang, v in labels:
-        add(n, S + "name", Literal(v, language=lang))
+        add(n, S + "name", Literal(v, language=lang) if lang else Literal(v))
     for u in same_as:
         add(n, OWL + "sameAs", u)
     return n
@@ -75,9 +85,10 @@ def build_row(r):
     def langs(stem):
         return [(L.lower(), v) for L in LANGS if (v := col(f"{stem}_{L}"))]
 
-    def literals(prop, stem):
+    def literals(prop, stem, split=False):  # split: „a | b” = dwie wartości
         for lang, v in langs(stem):
-            add(obj, S + prop, Literal(v, language=lang))
+            for x in vals(v) if split else [v]:
+                add(obj, prop if prop.startswith("http") else S + prop, Literal(x, language=lang))
 
     def key(stem):  # klucz węzła: EN, a gdy brak – PL
         lab = langs(stem)
@@ -88,21 +99,28 @@ def build_row(r):
     if rid := col("recordID"):
         add(obj, S + "identifier", Literal(rid))
 
-    add(obj, RDF + "type", NamedNode(S + TYPES.get(dict(langs("objectType")).get("en", ""), "CreativeWork")))
+    add(obj, RDF + "type", NamedNode(S + TYPES.get(dict(langs("objectType")).get("en", "").capitalize(), "CreativeWork")))
     literals("artform", "objectType")
     literals("name", "title")
     literals("alternateName", "alternativeTitle")
     literals("description", "description")
-    literals("material", "material")
-    literals("artMedium", "technique")  # ponytail: schema.org nie ma „techniki”; CIDOC/Linked Art gdy potrzebna precyzja
-    for lang, v in langs("keyword"):
-        for kw in filter(None, map(str.strip, re.split(r"[|;]", v))):
-            add(obj, S + "keywords", Literal(kw, language=lang))
+    literals("material", "material", split=True)
+    literals("artMedium", "technique", split=True)  # ponytail: schema.org nie ma „techniki”; CIDOC/Linked Art gdy potrzebna precyzja
+    literals("keywords", "keyword", split=True)
+    literals(VOC + "inscription", "inscription")
+    literals(DCT + "provenance", "provenance")
+    literals(VOC + "currentLocation", "currentLocation")
+    for b in vals(col("bibliography")):
+        add(obj, S + "citation", Literal(b))
 
     if k := key("collection"):
         add(obj, S + "isPartOf", entity(f"collection/{k}", "Collection", langs("collection")))
-    if k := key("subject"):
-        add(obj, S + "about", entity(f"subject/{k}", "Thing", langs("subject")))
+    # kilka tematów „a | b” w każdym języku; i-ty temat PL = i-ty EN = i-ty FR
+    subjects = {lang: vals(v, keep_empty=True) for lang, v in langs("subject")}
+    for i in range(max(map(len, subjects.values()), default=0)):
+        labels = [(lang, xs[i]) for lang, xs in subjects.items() if i < len(xs) and xs[i]]
+        if labels:
+            add(obj, S + "about", entity(f"subject/{slug(dict(labels).get('en') or labels[0][1])}", "Thing", labels))
 
     creator_uri = ext_uri(col("creator_URI"))
     viaf = col("VIAF")
@@ -126,10 +144,13 @@ def build_row(r):
             # ponytail: literał „55 cm”; QuantitativeValue, gdy ktoś zechce liczyć po wymiarach w SPARQL
             add(obj, S + dim, Literal(v.replace(",", ".") + " cm"))
 
-    if k := key("provider"):
+    if len(langs("provider")) == 1 and len(ps := vals(langs("provider")[0][1])) > 1:  # „A | B” bez tłumaczeń = kilku dostawców
+        for v in ps:
+            add(obj, S + "provider", entity(f"org/{slug(v)}", "Organization", [("pl", v)]))
+    elif k := key("provider"):
         add(obj, S + "provider", entity(f"org/{k}", "Organization", langs("provider")))
     if v := col("owner"):
-        add(obj, S + "holdingArchive", entity(f"org/{slug(v)}", "Organization", []))
+        add(obj, S + "holdingArchive", entity(f"org/{slug(v)}", "Organization", [(None, v)]))
 
     lic = ext_uri(col("rightsStatus_URI"))
     lic_label = col("rightsStatus_Label") or col("license")
@@ -143,6 +164,40 @@ def build_row(r):
             print(f"  ! {ident}: pominięta kolumna {c!r} = {v.strip()[:40]!r}", file=sys.stderr)
 
     iiif(ident, obj, {lang: [v] for lang, v in langs("title")} or {"none": [ident]})
+
+
+def vals(v, keep_empty=False):
+    """„a | b | brak danych” → ["a", "b"]."""
+    xs = [x.strip() for x in v.split("|")]
+    return [x for x in xs if not NO_DATA.fullmatch(x) and (x or keep_empty)]
+
+
+def from_gm(r):
+    """Wiersz LIDO/EDM od GM → kolumny formatu pilota."""
+    out = {}
+    for c, v in r.items():
+        v = (v or "").strip()
+        if NO_DATA.fullmatch(v):
+            continue
+        parts = re.split(r"(?:^|\|)\s*(PL|EN|FR):\s*", v)  # ["", "PL", "a | b ", "EN", "…"]
+        if len(parts) > 1:
+            for L, text in zip(parts[1::2], parts[2::2]):
+                out[f"{c}_{L}"] = text.strip(" |")
+        elif c in ("height", "width", "depth"):
+            out[f"{c}_cm"] = v
+        else:
+            out[c] = v
+    out["identifier"] = "THL.BPP." + out["identifier"].removeprefix("THL.BPP.")
+    viaf = out.pop("creatorVIAF", "")
+    out["VIAF"] = viaf.rstrip("/").rsplit("/", 1)[-1]
+    for u in vals(out.pop("sameAs", "")):  # VIAF/Wikidata twórcy
+        if m := re.search(r"wikidata\.org/(?:wiki|entity)/(Q\d+)", u):
+            out["creator_URI"] = m[1]
+    if name := out.pop("creator", ""):
+        out["creator_Label_PL"] = name
+    out["rightsStatus_Label"] = out.pop("rightsStatus", "")
+    out["provider_PL"] = out.pop("provider", "")
+    return out
 
 
 def iiif(ident, obj, label):  # label = mapa języków IIIF, np. {"pl": ["…"], "en": ["…"]}
@@ -190,11 +245,28 @@ def iiif(ident, obj, label):  # label = mapa języków IIIF, np. {"pl": ["…"],
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], newline="", encoding="utf-8-sig") as f:
-        rows = [r for r in csv.DictReader(f) if (r.get("identifier") or "").strip()]
+    rows = {}
+    for path in sys.argv[1:]:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            reader = csv.DictReader(f)
+            gm = "title" in reader.fieldnames
+            for r in reader:
+                if gm and r.get("identifier") == "Numer inwentarzowy":  # wiersz z polskimi nazwami kolumn
+                    continue
+                r = from_gm(r) if gm else r
+                if ident := (r.get("identifier") or "").strip():
+                    new = {k: v for k, v in r.items() if (v or "").strip()}
+                    row = rows.setdefault(ident, {})
+                    # pole wielojęzyczne zastępowane w całości: nowe PL nie miesza się ze starym EN/FR
+                    for k in new:
+                        if (stem := re.sub(r"_(PL|EN|FR)$", "", k)) != k:
+                            for L in LANGS:
+                                row.pop(f"{stem}_{L}", None)
+                    row.update(new)
+    rows = list(rows.values())
     for r in rows:
         build_row(r)
     ttl = serialize(triples, format=RdfFormat.TURTLE, prefixes={
-        "schema": S, "owl": OWL, "xsd": XSD, "wd": "http://www.wikidata.org/entity/", "bpp": BASE})
+        "schema": S, "owl": OWL, "xsd": XSD, "dcterms": DCT, "bppv": VOC, "wd": "http://www.wikidata.org/entity/", "bpp": BASE})
     OUT_TTL.write_bytes("# WYGENEROWANE przez build.py – nie edytuj ręcznie\n".encode() + ttl)
     print(f"{len(rows)} rekordów, {len(triples)} trójek → {OUT_TTL.relative_to(ROOT)}")

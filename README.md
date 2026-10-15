@@ -15,7 +15,7 @@ Wyszukiwanie i przeglądanie obiektów, skany IIIF (Mirador), metadane jako Link
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 brew install vips                       # cięcie kafli IIIF
-.venv/bin/python build.py "plik.csv"    # CSV i scans/ nie trafiają do repo
+.venv/bin/python build.py pilot.csv gm.csv   # kilka CSV: łączone po sygnaturze, późniejszy wygrywa; CSV i scans/ nie trafiają do repo
 git add docs && git commit -m "dane" && git push   # Pages publikuje docs/ po pushu
 ```
 

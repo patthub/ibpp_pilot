@@ -49,6 +49,7 @@ const I18N = {
       "schema:artform": "Rodzaj", "schema:material": "Materiał", "schema:artMedium": "Technika", "schema:height": "Wysokość", "schema:width": "Szerokość",
       "schema:depth": "Głębokość", "schema:about": "Temat", "schema:keywords": "Słowa kluczowe", "schema:alternateName": "Inne tytuły",
       "schema:isPartOf": "Kolekcja", "schema:identifier": "Sygnatura", "schema:holdingArchive": "Właściciel", "schema:provider": "Udostępnia",
+      "bppv:inscription": "Inskrypcja", "dcterms:provenance": "Proweniencja", "bppv:currentLocation": "Lokalizacja", "schema:citation": "Bibliografia",
       "schema:license": "Prawa", "owl:sameAs": "Zobacz też",
     },
     inverse: {
@@ -88,6 +89,7 @@ const I18N = {
       "schema:artform": "Type", "schema:material": "Material", "schema:artMedium": "Technique", "schema:height": "Height", "schema:width": "Width",
       "schema:depth": "Depth", "schema:about": "Subject", "schema:keywords": "Keywords", "schema:alternateName": "Other titles",
       "schema:isPartOf": "Collection", "schema:identifier": "Shelfmark", "schema:holdingArchive": "Owner", "schema:provider": "Provided by",
+      "bppv:inscription": "Inscription", "dcterms:provenance": "Provenance", "bppv:currentLocation": "Current location", "schema:citation": "Bibliography",
       "schema:license": "Rights", "owl:sameAs": "See also",
     },
     inverse: {
@@ -127,6 +129,7 @@ const I18N = {
       "schema:artform": "Type", "schema:material": "Matériau", "schema:artMedium": "Technique", "schema:height": "Hauteur", "schema:width": "Largeur",
       "schema:depth": "Profondeur", "schema:about": "Sujet", "schema:keywords": "Mots-clés", "schema:alternateName": "Autres titres",
       "schema:isPartOf": "Collection", "schema:identifier": "Cote", "schema:holdingArchive": "Propriétaire", "schema:provider": "Mis à disposition par",
+      "bppv:inscription": "Inscription", "dcterms:provenance": "Provenance", "bppv:currentLocation": "Localisation", "schema:citation": "Bibliographie",
       "schema:license": "Droits", "owl:sameAs": "Voir aussi",
     },
     inverse: {
@@ -156,6 +159,7 @@ const PREFIXES = {
   skos: "http://www.w3.org/2004/02/skos/core#",
   wd: "http://www.wikidata.org/entity/",
   bpp: BASE,
+  bppv: BASE.replace("/id/", "/vocab#"), // = VOC w build.py
 };
 const SPARQL_PREFIXES = Object.entries(PREFIXES).map(([p, u]) => `PREFIX ${p}: <${u}>`).join("\n");
 // etykieta = pierwsza dostępna z tych właściwości

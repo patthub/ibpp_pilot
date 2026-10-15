@@ -1,49 +1,86 @@
 # WYGENEROWANE przez build.py – nie edytuj ręcznie
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bppv: <https://data.bpp.example/vocab#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix bpp: <https://data.bpp.example/id/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema: <http://schema.org/> .
-bpp:THL.BPP.Rz.354 schema:identifier "THL.BPP.Rz.354" ;
+bpp:THL.BPP.Rz.354 schema:identifier "THL.BPP.Rz.354" , "aa1a0d5e-1e33-5c95-ab59-73a44f7f0bca" ;
 	a schema:Sculpture ;
-	schema:artform "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr ;
-	schema:name "Czarodziejski pałac nr 2"@pl .
-bpp:collection\/boleslas-biegas a schema:Collection ;
-	schema:name "Bolesław Biegas"@pl , "Boleslas Biegas"@en , "Bolesław Biegas"@fr .
-bpp:THL.BPP.Rz.354 schema:isPartOf bpp:collection\/boleslas-biegas .
-bpp:subject\/zamek a schema:Thing ;
-	schema:name "Zamek"@pl .
-bpp:THL.BPP.Rz.354 schema:about bpp:subject\/zamek ;
-	schema:license "PD" .
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Czarodziejski pałac nr 2"@pl , "Enchanted Palace no. 2"@en , "Palais enchanté (nº 2)"@fr ;
+	schema:description "Rzeźba naśladująca fasadę domu z dwoma rzędami okien imitujących parter i pierwsze piętro; nad blokiem znajdują się symetryczne nadbudowy w kształcie ludzkich twarzy."@pl , "Sculpture imitating the façade of a house with two rows of windows representing the ground and first floors; above the block are symmetrical superstructures in the form of human faces."@en , "Sculpture imitant la façade d’une maison avec deux rangées de fenêtres représentant le rez-de-chaussée et le premier étage ; au-dessus du bloc se trouvent des structures symétriques en forme de visages humains."@fr ;
+	schema:material "terakota"@pl , "terracotta"@en , "terre cuite"@fr ;
+	schema:artMedium "wypalanie"@pl , "patynowanie"@pl , "firing"@en , "patination"@en , "cuisson"@fr , "patinage"@fr ;
+	schema:keywords "Pałac"@pl , "Dom"@pl , "Czary"@pl , "Rzeźba"@pl , "Palace"@en , "House"@en , "Magic"@en , "Sculpture"@en , "Palais"@fr , "Maison"@fr , "Magie"@fr , "Sculpture"@fr ;
+	bppv:inscription "brak inskrypcji w fiszce"@pl , "no inscription in the record"@en , "aucune inscription dans la fiche"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Biblioteka Polska w Paryżu"@pl , "Polish Library in Paris"@en , "Bibliothèque Polonaise de Paris"@fr ;
+	schema:citation "Dokumentacja w dziale kolekcji artystycznych THL/BPP." .
+bpp:collection\/boleslaw-biegas-collection a schema:Collection ;
+	schema:name "Kolekcja Bolesław Biegas"@pl , "Bolesław Biegas Collection"@en , "Collection Boleslas Biegas"@fr .
+bpp:THL.BPP.Rz.354 schema:isPartOf bpp:collection\/boleslaw-biegas-collection .
+bpp:subject\/sculpture a schema:Thing ;
+	schema:name "rzeźba"@pl , "sculpture"@en , "sculpture"@fr .
+bpp:THL.BPP.Rz.354 schema:about bpp:subject\/sculpture .
+bpp:subject\/architecture a schema:Thing ;
+	schema:name "architektura"@pl , "architecture"@en , "architecture"@fr .
+bpp:THL.BPP.Rz.354 schema:about bpp:subject\/architecture .
+bpp:subject\/palaces a schema:Thing ;
+	schema:name "pałac"@pl , "palaces"@en , "palais"@fr .
+bpp:THL.BPP.Rz.354 schema:about bpp:subject\/palaces .
+bpp:subject\/magic a schema:Thing ;
+	schema:name "magia"@pl , "magic"@en , "magie"@fr .
+bpp:THL.BPP.Rz.354 schema:about bpp:subject\/magic .
+bpp:agent\/Q2909319 a schema:Person ;
+	owl:sameAs wd:Q2909319 , <http://viaf.org/viaf/49522790> .
+bpp:THL.BPP.Rz.354 schema:creator bpp:agent\/Q2909319 .
+bpp:place\/paris a schema:Place ;
+	schema:name "Paryż"@pl , "Paris"@en , "Paris"@fr .
+bpp:THL.BPP.Rz.354 schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "38.5 cm" ;
+	schema:width "27 cm" ;
+	schema:depth "10 cm" .
+bpp:org\/biblioteka-polska-w-paryzu a schema:Organization ;
+	schema:name "Biblioteka Polska w Paryżu"@pl .
+bpp:THL.BPP.Rz.354 schema:provider bpp:org\/biblioteka-polska-w-paryzu .
+bpp:org\/towarzystwo-historyczno-literackie a schema:Organization ;
+	schema:name "Towarzystwo Historyczno-Literackie"@pl .
+bpp:THL.BPP.Rz.354 schema:provider bpp:org\/towarzystwo-historyczno-literackie .
+bpp:org\/towarzystwo-historyczno-literackie schema:name "Towarzystwo Historyczno-Literackie" .
+bpp:THL.BPP.Rz.354 schema:holdingArchive bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:license "Public Domain Mark — do potwierdzenia na poziomie egzemplarza" .
 bpp:THL.BPP.Rz.247 schema:identifier "THL.BPP.Rz.247" ;
 	a schema:Sculpture ;
 	schema:artform "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr ;
 	schema:name "Olga Boznańska"@pl , "Olga Boznańska"@en , "Olga Boznańska"@fr ;
-	schema:alternateName "Popiersie Olgi Boznańskiej"@pl , "Bust of Olga Boznańska"@en , "Buste d'Olga Boznańska"@fr ;
-	schema:description "Popiersie Olgi Boznańskiej autorstwa Bolesława Biegasa powstało w Paryżu wkrótce po przyjeździe artysty do Francji. Wykonane w gipsie przedstawia wybitną malarkę w pełnym skupienia ujęciu, z delikatnie wymodelowaną twarzą i swobodnie opracowaną powierzchnią rzeźby. Jest to jedno z najwcześniejszych dzieł portretowych Biegasa z okresu paryskiego, ukazujące jego zainteresowanie psychologicznym charakterem portretu oraz bliską relację z Olgą Boznańską."@pl , "The bust of Olga Boznańska by Bolesław Biegas was created in Paris shortly after the artist's arrival in France. Executed in plaster, it portrays the distinguished painter in a contemplative pose, with delicately modelled facial features and a freely treated sculptural surface. It is one of Biegas's earliest portrait sculptures from his Paris period, reflecting both his interest in the psychological dimension of portraiture and his close relationship with Olga Boznańska."@en , "Le Buste d'Olga Boznańska, réalisé par Boleslas Biegas, a été créé à Paris peu après l'arrivée du sculpteur en France. Exécuté en plâtre, il représente la célèbre peintre dans une attitude de recueillement, avec un visage délicatement modelé et une surface sculptée traitée avec liberté. Cette œuvre compte parmi les premiers portraits réalisés par Biegas durant sa période parisienne et témoigne de son intérêt pour la dimension psychologique du portrait ainsi que de sa relation étroite avec Olga Boznańska."@fr ;
+	schema:alternateName "Popiersie Olgi Boznańskiej"@pl , "Bust of Olga Boznańska"@en , "Buste de Olga Boznańska"@fr ;
+	schema:description "Popiersie Olgi Boznańskiej autorstwa Bolesława Biegasa powstało w Paryżu wkrótce po przyjeździe artysty do Francji. Wykonane w gipsie przedstawia wybitną malarkę w pełnym skupienia ujęciu, z delikatnie wymodelowaną twarzą i swobodnie opracowaną powierzchnią rzeźby. Jest to jedno z najwcześniejszych dzieł portretowych Biegasa z okresu paryskiego, ukazujące jego zainteresowanie psychologicznym charakterem portretu oraz bliską relację z Olgą Boznańską. |EN : The bust of Olga Boznańska by Bolesław Biegas was created in Paris shortly after the artist's arrival in France. Executed in plaster, it portrays the distinguished painter in a contemplative pose, with delicately modelled facial features and a freely treated sculptural surface. It is one of Biegas's earliest portrait sculptures from his Paris period, reflecting both his interest in the psychological dimension of portraiture and his close relationship with Olga Boznańska."@pl , "Le Buste d'Olga Boznańska, réalisé par Boleslas Biegas, a été créé à Paris peu après l'arrivée du sculpteur en France. Exécuté en plâtre, il représente la célèbre peintre dans une attitude de recueillement, avec un visage délicatement modelé et une surface sculptée traitée avec liberté. Cette œuvre compte parmi les premiers portraits réalisés par Biegas durant sa période parisienne et témoigne de son intérêt pour la dimension psychologique du portrait ainsi que de sa relation étroite avec Olga Boznańska."@fr ;
 	schema:material "Gips"@pl , "Plaster"@en , "Plâtre"@fr ;
 	schema:artMedium "Odlew gipsowy"@pl , "Plaster cast"@en , "Moulage en plâtre"@fr ;
-	schema:keywords "Rzeźba"@pl , "Portret"@pl , "Sculpture"@en , "portrait"@en , "Sculpture"@fr , "portrait"@fr .
-bpp:collection\/boleslas-biegas schema:name "Kolekcja Bolesław Biegas"@pl , "Boleslas Biegas"@fr .
-bpp:THL.BPP.Rz.247 schema:isPartOf bpp:collection\/boleslas-biegas .
-bpp:subject\/olga-boznanska a schema:Thing ;
-	schema:name "Olga Boznańska"@pl , "Olga Boznańska"@en , "Olga Boznańska"@fr .
-bpp:THL.BPP.Rz.247 schema:about bpp:subject\/olga-boznanska .
-bpp:agent\/Q2909319 a schema:Person ;
-	schema:name "Boleslas Biegas"@pl , "Bolesław Biegas"@en , "Boleslaw Biegas"@fr ;
-	owl:sameAs wd:Q2909319 , <http://viaf.org/viaf/295274604> .
-bpp:THL.BPP.Rz.247 schema:creator bpp:agent\/Q2909319 .
-bpp:place\/paris a schema:Place ;
-	schema:name "Paryż"@pl , "Paris"@en , "Paris"@fr .
-bpp:THL.BPP.Rz.247 schema:locationCreated bpp:place\/paris ;
+	schema:keywords "Rzeźba"@pl , "Portret"@pl , "Sculpture"@en , "Portrait"@en , "Sculpture"@fr , "Portrait"@fr ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection .
+bpp:subject\/sculpture schema:name "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr .
+bpp:THL.BPP.Rz.247 schema:about bpp:subject\/sculpture .
+bpp:subject\/portrait a schema:Thing ;
+	schema:name "Portret"@pl , "Portrait"@en , "Portrait"@fr .
+bpp:THL.BPP.Rz.247 schema:about bpp:subject\/portrait .
+bpp:agent\/Q2909319 schema:name "Boleslas Biegas"@pl , "Bolesław Biegas"@en , "Boleslaw Biegas"@fr .
+bpp:THL.BPP.Rz.247 schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
 	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
 	schema:height "55 cm" ;
 	schema:width "28 cm" ;
 	schema:depth "18 cm" .
 bpp:org\/ibpp a schema:Organization ;
 	schema:name "IBPP"@pl , "IBPP"@en , "IBPP"@fr .
-bpp:THL.BPP.Rz.247 schema:provider bpp:org\/ibpp ;
-	schema:holdingArchive bpp:org\/ibpp ;
+bpp:THL.BPP.Rz.247 schema:provider bpp:org\/ibpp .
+bpp:org\/ibpp schema:name "IBPP" .
+bpp:THL.BPP.Rz.247 schema:holdingArchive bpp:org\/ibpp ;
 	schema:license "THL" ;
 	schema:associatedMedia <https://patthub.github.io/ibpp_pilot/iiif/THL.BPP.Rz.247/manifest.json> ;
 	schema:thumbnailUrl <https://patthub.github.io/ibpp_pilot/iiif/THL.BPP.Rz.247/thumb.jpg> .
@@ -175,17 +212,252 @@ bpp:THL.BPP.Rz.305 schema:identifier "THL.BPP.Rz.305" ;
 	schema:depth "21 cm" ;
 	schema:provider bpp:org\/ibpp ;
 	schema:holdingArchive bpp:org\/ibpp .
-bpp:THL.BPP.Rz.198 schema:identifier "THL.BPP.Rz.198" ;
+bpp:THL.BPP.Rz.198 schema:identifier "THL.BPP.Rz.198" , "fd6f30d9-0d50-5bc8-a1bb-8bd4c7eacfff" ;
 	a schema:Sculpture ;
-	schema:artform "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr ;
-	schema:material "Brąz patynowany"@pl , "Patinated bronze"@en , "Bronze patiné"@fr ;
-	schema:artMedium "Odlew z brązu patynowany"@pl , "Patinated bronze cast"@en , "Moulage en bronze patiné"@fr ;
-	schema:keywords "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr ;
-	schema:creator bpp:agent\/Q2909319 ;
-	schema:locationCreated bpp:place\/paris ;
-	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Bóg"@pl , "God"@en , "Dieu"@fr ;
+	schema:description "Odlew wykonany w 2012 r., numerowany 4/8, na podstawie oryginału z 1902 r."@pl , "Cast made in 2012, numbered 4/8, based on the original from 1902."@en , "Fonte réalisée en 2012, numérotée 4/8, d’après l’original de 1902."@fr ;
+	schema:material "brąz"@pl , "bronze"@en , "bronze"@fr ;
+	schema:artMedium "odlew"@pl , "patynowanie"@pl , "casting"@en , "patination"@en , "fonte"@fr , "patinage"@fr ;
+	schema:keywords "Alegoria"@pl , "Rzeźba"@pl , "Bóg"@pl , "Allegory"@en , "Sculpture"@en , "God"@en , "Allégorie"@fr , "Sculpture"@fr , "Dieu"@fr ;
+	bppv:inscription "Sygnowana, z naniesionym numerem odlewu i datą na dole po lewej z boku: Bolesła[w] / Biegas / 4/8 / 2012."@pl , "Signed, with the cast number and date applied at lower left on the side: Bolesła[w] / Biegas / 4/8 / 2012."@en , "Signée, avec le numéro de tirage et la date apposés en bas à gauche sur le côté : Bolesła[w] / Biegas / 4/8 / 2012."@fr ;
+	dcterms:provenance "Umowa między THL, Guido Biazzi i Robertem Szustkowskim (2011)"@pl , "Agreement between THL, Guido Biazzi and Robert Szustkowski (2011)"@en , "Accord entre la THL, Guido Biazzi et Robert Szustkowski (2011)"@fr ;
+	bppv:currentLocation "Magazyn dzieł sztuki | Biblioteka Polska w Paryżu"@pl , "Art storage | Polish Library in Paris"@en , "Réserve des œuvres d’art | Bibliothèque Polonaise de Paris"@fr ;
+	schema:citation "Deryng Xavier, Bolesław Biegas, Polskie Towarzystwo Historyczno-Literackie / Biblioteka Polska w Paryżu, Paryż 2011" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture .
+bpp:subject\/god a schema:Thing ;
+	schema:name "Bóg"@pl , "God"@en , "Dieu"@fr .
+bpp:THL.BPP.Rz.198 schema:about bpp:subject\/god .
+bpp:subject\/allegory a schema:Thing ;
+	schema:name "alegoria"@pl , "allegory"@en , "allégorie"@fr .
+bpp:THL.BPP.Rz.198 schema:about bpp:subject\/allegory ;
+	schema:creator bpp:agent\/Q2909319 .
+bpp:place\/no-data a schema:Place ;
+	schema:name "brak danych"@pl , "no data"@en , "données non disponibles"@fr .
+bpp:THL.BPP.Rz.198 schema:locationCreated bpp:place\/no-data ;
+	schema:dateCreated "2012"^^xsd:gYear ;
+	schema:temporal "1902 (oryginał); odlew 2012, egz. 4/8" ;
 	schema:height "46 cm" ;
 	schema:width "41.5 cm" ;
 	schema:depth "14 cm" ;
-	schema:provider bpp:org\/ibpp ;
-	schema:holdingArchive bpp:org\/ibpp .
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie .
+bpp:org\/association-bibliotheque-polonaise-de-paris a schema:Organization ;
+	schema:name "Association Bibliothèque Polonaise de Paris" .
+bpp:THL.BPP.Rz.198 schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
+bpp:THL.BPP.Rz.135 schema:identifier "THL.BPP.Rz.135" , "c3f19d20-6016-5aa1-897b-30c183ea8364" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Świat"@pl , "The World"@en , "Le Monde"@fr ;
+	schema:description "Rzeźba Bolesława Biegasa wykonana w 1902 roku w Paryżu; przedstawia głowę/postać o charakterze symbolicznym."@pl , "Sculpture by Bolesław Biegas made in Paris in 1902; it depicts a head/figure of a symbolic character."@en , "Sculpture de Boleslas Biegas réalisée à Paris en 1902; elle représente une tête/figure à caractère symbolique."@fr ;
+	schema:material "gips"@pl , "plaster"@en , "plâtre"@fr ;
+	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
+	schema:keywords "Postać"@pl , "Głowa"@pl , "Tajemnica"@pl , "Rzeźba"@pl , "Figure"@en , "Head"@en , "Mystery"@en , "Sculpture"@en , "Figure"@fr , "Tête"@fr , "Mystère"@fr , "Sculpture"@fr ;
+	bppv:inscription "Sygnowana i datowana po prawej na dole: Boleslaw Biegas 1902; zatytułowana po prawej na dole: Świat."@pl , "Signed and dated at lower right: Boleslaw Biegas 1902; titled at lower right: Świat."@en , "Signée et datée en bas à droite : Boleslaw Biegas 1902 ; titrée en bas à droite : Świat."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Musée des Beaux-Arts w Rennes (depozyt THLu)"@pl , "Musée des Beaux-Arts de Rennes (THLu deposit)"@en , "Musée des Beaux-Arts de Rennes (dépôt de la THLu)"@fr ;
+	schema:citation "Deryng Xavier, Bolesław Biegas, Polskie Towarzystwo Historyczno-Literackie / Biblioteka Polska w Paryżu, Paryż 2011" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture .
+bpp:subject\/heads-sculpture a schema:Thing ;
+	schema:name "głowa"@pl , "heads (sculpture)"@en , "tête"@fr .
+bpp:THL.BPP.Rz.135 schema:about bpp:subject\/heads-sculpture .
+bpp:subject\/mystery a schema:Thing ;
+	schema:name "tajemnica"@pl , "mystery"@en , "mystère"@fr .
+bpp:THL.BPP.Rz.135 schema:about bpp:subject\/mystery .
+bpp:agent\/Q2909319 schema:name "Bolesław Biegas"@pl .
+bpp:THL.BPP.Rz.135 schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "87 cm" ;
+	schema:width "28 cm" ;
+	schema:depth "22 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:license "Public Domain Mark — do potwierdzenia na poziomie egzemplarza" .
+bpp:THL.BPP.Rz.287 schema:identifier "THL.BPP.Rz.287" , "5620570e-47d1-5c31-98bf-e51c1c15daa0" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Sfinks / Zagadka"@pl , "The Sphinx / The Enigma"@en , "Le Sphinx / L'Enigme"@fr ;
+	schema:description "Rzeźba przedstawiająca sfinksa; w dokumentacji późniejszy dopisek „1900” nie jest ręką Biegasa i nie znajduje się w polu sygnatury."@pl , "Sculpture depicting a sphinx; the later note “1900” in the documentation is not in Biegas’s hand and is not located in the signature field."@en , "Sculpture représentant un sphinx ; la mention ultérieure « 1900 » dans la documentation n’est pas de la main de Biegas et ne figure pas dans le champ de la signature."@fr ;
+	schema:material "gips"@pl , "plaster"@en , "plâtre"@fr ;
+	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
+	schema:keywords "Alegoria"@pl , "Sfinks"@pl , "Rzeźba"@pl , "Zagadka"@pl , "Tajemnica"@pl , "Allegory"@en , "Sphinx"@en , "Sculpture"@en , "Riddle"@en , "Mystery"@en , "Allégorie"@fr , "Sphinx"@fr , "Sculpture"@fr , "Énigme"@fr , "Mystère"@fr ;
+	bppv:inscription "Sygnowana, sytuowana i datowana na dole po prawej: B. Biegas. Paris. 1902. Późniejszy dopisek „1900” nie jest ręką Biegasa."@pl , "Signed, located and dated at lower right: B. Biegas. Paris. 1902. The later note “1900” is not in Biegas’s hand."@en , "Signée, située et datée en bas à droite : B. Biegas. Paris. 1902. La mention ultérieure « 1900 » n’est pas de la main de Biegas."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Muzeum Mazowieckie w Płocku (depozyt THLu)"@pl , "Mazovian Museum in Płock (THLu deposit)"@en , "Musée Mazovien de Płock (dépôt de la THLu)"@fr ;
+	schema:citation "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture .
+bpp:subject\/sphinx a schema:Thing ;
+	schema:name "sfinks"@pl , "sphinx"@en , "sphinx"@fr .
+bpp:THL.BPP.Rz.287 schema:about bpp:subject\/sphinx .
+bpp:subject\/riddles a schema:Thing ;
+	schema:name "zagadka"@pl , "riddles"@en , "énigmes"@fr .
+bpp:THL.BPP.Rz.287 schema:about bpp:subject\/riddles , bpp:subject\/mystery ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "55 cm" ;
+	schema:width "51 cm" ;
+	schema:depth "15 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
+bpp:THL.BPP.Rz.288 schema:identifier "THL.BPP.Rz.288" , "cd672b1d-ab69-553a-b137-cfc313d76ded" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Bóg"@pl , "God"@en , "Dieu"@fr ;
+	schema:description "Rzeźba Bolesława Biegasa przedstawiająca Boga; wykonana w 1902 roku."@pl , "Sculpture by Bolesław Biegas depicting God; made in 1902."@en , "Sculpture de Boleslas Biegas représentant Dieu ; réalisée en 1902."@fr ;
+	schema:material "gips"@pl , "plaster"@en , "plâtre"@fr ;
+	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
+	schema:keywords "Bóg"@pl , "Rzeźba"@pl , "God"@en , "Sculpture"@en , "Dieu"@fr , "Sculpture"@fr ;
+	bppv:inscription "Sygnowana na dole po lewej: Boleslaw Biegas."@pl , "Signed at lower left: Boleslaw Biegas."@en , "Signée en bas à gauche : Boleslaw Biegas."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Magazyn dzieł sztuki | Biblioteka Polska w Paryżu"@pl , "Art storage | Polish Library in Paris"@en , "Réserve des œuvres d’art | Bibliothèque Polonaise de Paris"@fr ;
+	schema:citation "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture , bpp:subject\/god ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "46 cm" ;
+	schema:width "42 cm" ;
+	schema:depth "10 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
+bpp:THL.BPP.Rz.246 schema:identifier "THL.BPP.Rz.246" , "206facf3-d5ea-59a6-a389-40d98d8f4111" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Miłość śmierci"@pl , "Love of Death"@en , "L'Amour de la Mort"@fr ;
+	schema:description "Rzeźba Bolesława Biegasa z 1902 roku, o tytule „Miłość śmierci”; w dokumentacji określana jako alegoryczna."@pl , "Sculpture by Bolesław Biegas from 1902, titled “Miłość śmierci”; the documentation describes it as allegorical."@en , "Sculpture de Boleslas Biegas datant de 1902, intitulée « Miłość śmierci » ; la documentation la décrit comme allégorique."@fr ;
+	schema:material "gips"@pl , "plaster"@en , "plâtre"@fr ;
+	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
+	schema:keywords "Miłość"@pl , "Śmierć"@pl , "Rzeźba"@pl , "Alegoria"@pl , "Love"@en , "Death"@en , "Sculpture"@en , "Allegory"@en , "Amour"@fr , "Mort"@fr , "Sculpture"@fr , "Allégorie"@fr ;
+	bppv:inscription "Sygnowana u dołu po lewej stronie podpis: B. Biegas; usytuowana, datowana i zatytułowana na dole po prawej: Paryż r. 1902 / Miłość / śmierci."@pl , "Signed at lower left: B. Biegas; located, dated and titled at lower right: Paryż r. 1902 / Miłość / śmierci."@en , "Signée en bas à gauche : B. Biegas ; située, datée et titrée en bas à droite : Paryż r. 1902 / Miłość / śmierci."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Muzeum Mazowieckie w Płocku (depozyt THLu)"@pl , "Mazovian Museum in Płock (THLu deposit)"@en , "Musée Mazovien de Płock (dépôt de la THLu)"@fr ;
+	schema:citation "Boleslas Biegas. Sculpteur, Paris, 1902, s. 9" , "Howley John, Frozen Nightmares, Cosmopolitan Magazine, New York, 1906, N. 1, s. 16" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paris: Trianon de Bagatelle, 1992, s. 53." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture .
+bpp:subject\/love a schema:Thing ;
+	schema:name "miłość"@pl , "love"@en , "amour"@fr .
+bpp:THL.BPP.Rz.246 schema:about bpp:subject\/love .
+bpp:subject\/death a schema:Thing ;
+	schema:name "śmierć"@pl , "death"@en , "mort"@fr .
+bpp:THL.BPP.Rz.246 schema:about bpp:subject\/death , bpp:subject\/allegory ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "134 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
+bpp:THL.BPP.Rz.262 schema:identifier "THL.BPP.Rz.262" , "9a55c795-8356-534e-988a-0f97162dad3d" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Ziemia"@pl , "The Earth"@en , "La Terre"@fr ;
+	schema:description "Rzeźba Bolesława Biegasa z 1902 roku, zatytułowana „Ziemia”; w dokumentacji określana jako alegoryczna."@pl , "Sculpture by Bolesław Biegas from 1902, titled “Ziemia”; the documentation describes it as allegorical."@en , "Sculpture de Boleslas Biegas datant de 1902, intitulée « Ziemia » ; la documentation la décrit comme allégorique."@fr ;
+	schema:material "gips"@pl , "plaster"@en , "plâtre"@fr ;
+	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
+	schema:keywords "Alegoria"@pl , "Ziemia"@pl , "Rzeźba"@pl , "Allegory"@en , "Earth"@en , "Sculpture"@en , "Allégorie"@fr , "Terre"@fr , "Sculpture"@fr ;
+	bppv:inscription "Sygnowana, zatytułowana, sytuowana i datowana na dole pośrodku: Bolesław Biegas. Ziemia. Paris. 1902."@pl , "Signed, titled, located and dated at lower centre: Bolesław Biegas. Ziemia. Paris. 1902."@en , "Signée, titrée, située et datée en bas au centre : Bolesław Biegas. Ziemia. Paris. 1902."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Muzeum Mazowieckie w Płocku (depozyt THLu)"@pl , "Mazovian Museum in Płock (THLu deposit)"@en , "Musée Mazovien de Płock (dépôt de la THLu)"@fr ;
+	schema:citation "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture .
+bpp:subject\/earth a schema:Thing ;
+	schema:name "Ziemia"@pl , "Earth"@en , "Terre"@fr .
+bpp:THL.BPP.Rz.262 schema:about bpp:subject\/earth , bpp:subject\/allegory ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "140 cm" ;
+	schema:width "95 cm" ;
+	schema:depth "30 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
+bpp:THL.BPP.Rz.358 schema:identifier "THL.BPP.Rz.358" , "8238e070-e5ae-5fb5-9971-e145b671b13c" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Czarodziejski pałac nr 1"@pl , "Enchanted Palace no. 1"@en , "Palais enchanté (nº 1)"@fr ;
+	schema:description "Prostokątny blok naśladujący fasadę domu z dwoma rzędami dziewięciu okien; nad blokiem znajdują się symetryczne nadbudowy w kształcie ludzkich twarzy, z centralną nadbudową wyższą i zwieńczoną ludzką twarzą."@pl , "Rectangular block imitating the façade of a house with two rows of nine windows; above the block are symmetrical superstructures in the form of human faces, with a higher central superstructure crowned by a human face."@en , "Bloc rectangulaire imitant la façade d’une maison avec deux rangées de neuf fenêtres ; au-dessus du bloc se trouvent des structures symétriques en forme de visages humains, avec une structure centrale plus haute surmontée d’un visage humain."@fr ;
+	schema:material "terakota"@pl , "terracotta"@en , "terre cuite"@fr ;
+	schema:artMedium "odlew"@pl , "patynowanie"@pl , "casting"@en , "patination"@en , "moulage"@fr , "patinage"@fr ;
+	schema:keywords "Pałac"@pl , "Magia"@pl , "Rzeźba"@pl , "Palace"@en , "Magic"@en , "Sculpture"@en , "Palais"@fr , "Magie"@fr , "Sculpture"@fr ;
+	bppv:inscription "Sygnowana i datowana u dołu po prawej: B. Biegas, 1902."@pl , "Signed and dated at lower right: B. Biegas, 1902."@en , "Signée et datée en bas à droite : B. Biegas, 1902."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Biblioteka Polska w Paryżu"@pl , "Polish Library in Paris"@en , "Bibliothèque Polonaise de Paris"@fr ;
+	schema:citation "Szymański Jan, Inwentarz N. 133, Fasada domu przyszłości." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture , bpp:subject\/architecture , bpp:subject\/palaces , bpp:subject\/magic ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "29 cm" ;
+	schema:width "35 cm" ;
+	schema:depth "5 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:license "Public Domain Mark — do potwierdzenia na poziomie egzemplarza" .
+bpp:THL.BPP.Rz.21 schema:identifier "THL.BPP.Rz.21" , "e881a7fd-8afe-50c6-ac1f-278f60ee9bdf" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Czarodziejski pałac (épreuve d'artiste)"@pl , "Enchanted Palace (artist's proof)"@en , "Palais enchanté (épreuve d’artiste)"@fr ;
+	schema:description "Odlew rzeźby Bolesława Biegasa, której oryginał wykonano w 1902 r.; wykonany dla Biblioteki Polskiej w Paryżu w paryskiej odlewni Susse w 1993 r."@pl , "Cast of a sculpture by Bolesław Biegas whose original was made in 1902; produced for the Polish Library in Paris at the Susse foundry in Paris in 1993."@en , "Fonte d’une sculpture de Bolesław Biegas dont l’original a été réalisé en 1902 ; produite pour la Bibliothèque Polonaise de Paris à la fonderie Susse à Paris en 1993."@fr ;
+	schema:material "brąz"@pl , "bronze"@en , "bronze"@fr ;
+	schema:artMedium "patynowanie"@pl , "patination"@en , "patinage"@fr ;
+	schema:keywords "Pałac"@pl , "Magia"@pl , "Architektura"@pl , "Rzeźba"@pl , "Palace"@en , "Magic"@en , "Architecture"@en , "Sculpture"@en , "Palais"@fr , "Magie"@fr , "Architecture"@fr , "Sculpture"@fr ;
+	bppv:inscription "Sygnowana u dołu po lewej stronie: B. Biegas; u dołu po prawej adnotacja: Bolesław / Biegas / 1902 / Epreuve de la Bibliothèque / Polonaise; na odwrocie: Susse Fondeur Paris."@pl , "Signed at lower left: B. Biegas; at lower right an annotation: Bolesław / Biegas / 1902 / Epreuve de la Bibliothèque / Polonaise; on the reverse: Susse Fondeur Paris."@en , "Signée en bas à gauche : B. Biegas ; en bas à droite une annotation : Bolesław / Biegas / 1902 / Epreuve de la Bibliothèque / Polonaise ; au revers : Susse Fondeur Paris."@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Biblioteka Polska w Paryżu"@pl , "Polish Library in Paris"@en , "Bibliothèque Polonaise de Paris"@fr ;
+	schema:citation "Domański Michał, Z zagadnień treści i formy rzeźby Bolesława Biegasa do 1914 roku, Biuletyn Historii Sztuki, Warszawa, 1970, nr 3/4, s. 331, il. nr 11" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture , bpp:subject\/architecture , bpp:subject\/palaces , bpp:subject\/magic ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1975"^^xsd:gYear ;
+	schema:temporal "1902 (oryginał); odlew posthumiczny, 1975 (wg Katalogu Biegasa)" ;
+	schema:height "38.5 cm" ;
+	schema:width "27 cm" ;
+	schema:depth "10 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
+bpp:THL.BPP.Rz.302 schema:identifier "THL.BPP.Rz.302" , "8b970a86-5cfe-5c4c-ac59-05ab2c28b598" ;
+	a schema:Sculpture ;
+	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
+	schema:name "Zaczarowana świątynia"@pl , "Enchanted Sanctuary"@en , "Sanctuaire enchanté"@fr ;
+	schema:description "Płaskorzeźba Bolesława Biegasa z 1902 roku, zatytułowana „Zaczarowana świątynia”."@pl , "Bas-relief by Bolesław Biegas from 1902, titled “Zaczarowana świątynia”."@en , "Bas-relief de Boleslas Biegas datant de 1902, intitulé « Zaczarowana świątynia »."@fr ;
+	schema:material "gips"@pl , "plaster"@en , "plâtre"@fr ;
+	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
+	schema:keywords "Czary"@pl , "Świątynia"@pl , "Rzeźba"@pl , "Magic"@en , "Temple"@en , "Sculpture"@en , "Magie"@fr , "Temple"@fr , "Sculpture"@fr ;
+	bppv:inscription "brak inskrypcji w fiszce"@pl , "no inscription in the record"@en , "aucune inscription dans la fiche"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	bppv:currentLocation "Musée des Beaux-Arts w Lyonie (inv. D 2009.4.2, depozyt THLu)"@pl , "Musée des Beaux-Arts de Lyon (inv. D 2009.4.2, THLu deposit)"@en , "Musée des Beaux-Arts de Lyon (inv. D 2009.4.2, dépôt de la THLu)"@fr ;
+	schema:citation "Sculptures du XVIIe au XX siècle, Musée des Beaux-Arts de Lyon, Lyon, 2017, nr kat. 197, s. 407–408." ;
+	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
+	schema:about bpp:subject\/sculpture , bpp:subject\/architecture .
+bpp:subject\/temples a schema:Thing ;
+	schema:name "świątynia"@pl , "temples"@en , "temple"@fr .
+bpp:THL.BPP.Rz.302 schema:about bpp:subject\/temples , bpp:subject\/magic ;
+	schema:creator bpp:agent\/Q2909319 ;
+	schema:locationCreated bpp:place\/paris ;
+	schema:dateCreated "1902"^^xsd:gYear ;
+	schema:temporal "1902" ;
+	schema:height "47.5 cm" ;
+	schema:width "43.5 cm" ;
+	schema:depth "6 cm" ;
+	schema:provider bpp:org\/biblioteka-polska-w-paryzu , bpp:org\/towarzystwo-historyczno-literackie ;
+	schema:holdingArchive bpp:org\/association-bibliotheque-polonaise-de-paris ;
+	schema:license "brak jednoznacznej informacji o statusie prawnym egzemplarza" .
