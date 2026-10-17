@@ -39,6 +39,8 @@ INTERNAL = {"No", "masterFile", "accessFile", "digitisationDate", "operator", "n
             "KB / obiekt", "storageLocation", "edmType", "weight", "workflowStatus",
             "creatorRole_PL", "creatorRole_EN", "creatorRole_FR",  # ponytail: wszędzie „rzeźbiarz”; schema:Role, gdy role będą różne
             *(f"{c}_{L}" for c in ("workflowStatus", "location") for L in LANGS)}
+# kanoniczne nazwy twórców (Wikidata ID → język → nazwa); wygrywają z niespójnymi etykietami w CSV
+AGENT_NAMES = {"Q2909319": {"pl": "Bolesław Biegas", "en": "Bolesław Biegas", "fr": "Boleslas Biegas"}}
 # „nie wiadomo” w plikach od katalogujących = puste pole
 NO_DATA = re.compile(r"(brak danych( w źródłach)?|no data|données non disponibles)", re.I)
 
@@ -87,6 +89,8 @@ def build_row(r):
 
     def literals(prop, stem, split=False):  # split: „a | b” = dwie wartości
         for lang, v in langs(stem):
+            if lang == "fr" and stem != "inscription":  # inskrypcja = transkrypcja sygnatury, bez zmian
+                v = v.replace("Bolesław Biegas", "Boleslas Biegas")
             for x in vals(v) if split else [v]:
                 add(obj, prop if prop.startswith("http") else S + prop, Literal(x, language=lang))
 
@@ -127,7 +131,9 @@ def build_row(r):
     if creator_uri or langs("creator_Label"):
         same = [u for u in (creator_uri, viaf and NamedNode("http://viaf.org/viaf/" + viaf)) if u]
         path = "agent/" + (creator_uri.value.rsplit("/", 1)[-1] if creator_uri else key("creator_Label"))
-        add(obj, S + "creator", entity(path, "Person", langs("creator_Label"), same))
+        names = langs("creator_Label")
+        names = list(AGENT_NAMES[path[6:]].items()) if path[6:] in AGENT_NAMES else names
+        add(obj, S + "creator", entity(path, "Person", names, same))
 
     place_uri = ext_uri(col("placeCreated_URI"))
     if place_uri or langs("placeCreated"):

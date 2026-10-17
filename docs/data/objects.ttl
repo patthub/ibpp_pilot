@@ -15,7 +15,7 @@ bpp:THL.BPP.Rz.354 schema:identifier "THL.BPP.Rz.354" , "aa1a0d5e-1e33-5c95-ab59
 	schema:artMedium "wypalanie"@pl , "patynowanie"@pl , "firing"@en , "patination"@en , "cuisson"@fr , "patinage"@fr ;
 	schema:keywords "Pałac"@pl , "Dom"@pl , "Czary"@pl , "Rzeźba"@pl , "Palace"@en , "House"@en , "Magic"@en , "Sculpture"@en , "Palais"@fr , "Maison"@fr , "Magie"@fr , "Sculpture"@fr ;
 	bppv:inscription "brak inskrypcji w fiszce"@pl , "no inscription in the record"@en , "aucune inscription dans la fiche"@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Biblioteka Polska w Paryżu"@pl , "Polish Library in Paris"@en , "Bibliothèque Polonaise de Paris"@fr ;
 	schema:citation "Dokumentacja w dziale kolekcji artystycznych THL/BPP." .
 bpp:collection\/boleslaw-biegas-collection a schema:Collection ;
@@ -34,6 +34,7 @@ bpp:subject\/magic a schema:Thing ;
 	schema:name "magia"@pl , "magic"@en , "magie"@fr .
 bpp:THL.BPP.Rz.354 schema:about bpp:subject\/magic .
 bpp:agent\/Q2909319 a schema:Person ;
+	schema:name "Bolesław Biegas"@pl , "Bolesław Biegas"@en , "Boleslas Biegas"@fr ;
 	owl:sameAs wd:Q2909319 , <http://viaf.org/viaf/49522790> .
 bpp:THL.BPP.Rz.354 schema:creator bpp:agent\/Q2909319 .
 bpp:place\/paris a schema:Place ;
@@ -67,9 +68,8 @@ bpp:subject\/sculpture schema:name "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@f
 bpp:THL.BPP.Rz.247 schema:about bpp:subject\/sculpture .
 bpp:subject\/portrait a schema:Thing ;
 	schema:name "Portret"@pl , "Portrait"@en , "Portrait"@fr .
-bpp:THL.BPP.Rz.247 schema:about bpp:subject\/portrait .
-bpp:agent\/Q2909319 schema:name "Boleslas Biegas"@pl , "Bolesław Biegas"@en , "Boleslaw Biegas"@fr .
-bpp:THL.BPP.Rz.247 schema:creator bpp:agent\/Q2909319 ;
+bpp:THL.BPP.Rz.247 schema:about bpp:subject\/portrait ;
+	schema:creator bpp:agent\/Q2909319 ;
 	schema:locationCreated bpp:place\/paris ;
 	schema:dateCreated "1902"^^xsd:gYear ;
 	schema:temporal "1902" ;
@@ -90,9 +90,8 @@ bpp:THL.BPP.Rz.301 schema:identifier "THL.BPP.Rz.301" ;
 	schema:name "Wyspa Miłości"@pl , "The Island of Love"@en , "L'Ile de'Amour"@fr ;
 	schema:material "Gips"@pl , "Plaster"@en , "Plâtre"@fr ;
 	schema:artMedium "Odlew gipsowy"@pl , "Plaster cast"@en , "Moulage en plâtre"@fr ;
-	schema:keywords "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr .
-bpp:agent\/Q2909319 schema:name "Bolesław Biegas"@fr .
-bpp:THL.BPP.Rz.301 schema:creator bpp:agent\/Q2909319 ;
+	schema:keywords "Rzeźba"@pl , "Sculpture"@en , "Sculpture"@fr ;
+	schema:creator bpp:agent\/Q2909319 ;
 	schema:locationCreated bpp:place\/paris ;
 	schema:dateCreated "1903"^^xsd:gYear ;
 	schema:height "53 cm" ;
@@ -255,7 +254,7 @@ bpp:THL.BPP.Rz.135 schema:identifier "THL.BPP.Rz.135" , "c3f19d20-6016-5aa1-897b
 	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
 	schema:keywords "Postać"@pl , "Głowa"@pl , "Tajemnica"@pl , "Rzeźba"@pl , "Figure"@en , "Head"@en , "Mystery"@en , "Sculpture"@en , "Figure"@fr , "Tête"@fr , "Mystère"@fr , "Sculpture"@fr ;
 	bppv:inscription "Sygnowana i datowana po prawej na dole: Boleslaw Biegas 1902; zatytułowana po prawej na dole: Świat."@pl , "Signed and dated at lower right: Boleslaw Biegas 1902; titled at lower right: Świat."@en , "Signée et datée en bas à droite : Boleslaw Biegas 1902 ; titrée en bas à droite : Świat."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Musée des Beaux-Arts w Rennes (depozyt THLu)"@pl , "Musée des Beaux-Arts de Rennes (THLu deposit)"@en , "Musée des Beaux-Arts de Rennes (dépôt de la THLu)"@fr ;
 	schema:citation "Deryng Xavier, Bolesław Biegas, Polskie Towarzystwo Historyczno-Literackie / Biblioteka Polska w Paryżu, Paryż 2011" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -265,9 +264,8 @@ bpp:subject\/heads-sculpture a schema:Thing ;
 bpp:THL.BPP.Rz.135 schema:about bpp:subject\/heads-sculpture .
 bpp:subject\/mystery a schema:Thing ;
 	schema:name "tajemnica"@pl , "mystery"@en , "mystère"@fr .
-bpp:THL.BPP.Rz.135 schema:about bpp:subject\/mystery .
-bpp:agent\/Q2909319 schema:name "Bolesław Biegas"@pl .
-bpp:THL.BPP.Rz.135 schema:creator bpp:agent\/Q2909319 ;
+bpp:THL.BPP.Rz.135 schema:about bpp:subject\/mystery ;
+	schema:creator bpp:agent\/Q2909319 ;
 	schema:locationCreated bpp:place\/paris ;
 	schema:dateCreated "1902"^^xsd:gYear ;
 	schema:temporal "1902" ;
@@ -286,7 +284,7 @@ bpp:THL.BPP.Rz.287 schema:identifier "THL.BPP.Rz.287" , "5620570e-47d1-5c31-98bf
 	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
 	schema:keywords "Alegoria"@pl , "Sfinks"@pl , "Rzeźba"@pl , "Zagadka"@pl , "Tajemnica"@pl , "Allegory"@en , "Sphinx"@en , "Sculpture"@en , "Riddle"@en , "Mystery"@en , "Allégorie"@fr , "Sphinx"@fr , "Sculpture"@fr , "Énigme"@fr , "Mystère"@fr ;
 	bppv:inscription "Sygnowana, sytuowana i datowana na dole po prawej: B. Biegas. Paris. 1902. Późniejszy dopisek „1900” nie jest ręką Biegasa."@pl , "Signed, located and dated at lower right: B. Biegas. Paris. 1902. The later note “1900” is not in Biegas’s hand."@en , "Signée, située et datée en bas à droite : B. Biegas. Paris. 1902. La mention ultérieure « 1900 » n’est pas de la main de Biegas."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Muzeum Mazowieckie w Płocku (depozyt THLu)"@pl , "Mazovian Museum in Płock (THLu deposit)"@en , "Musée Mazovien de Płock (dépôt de la THLu)"@fr ;
 	schema:citation "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -316,7 +314,7 @@ bpp:THL.BPP.Rz.288 schema:identifier "THL.BPP.Rz.288" , "cd672b1d-ab69-553a-b137
 	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
 	schema:keywords "Bóg"@pl , "Rzeźba"@pl , "God"@en , "Sculpture"@en , "Dieu"@fr , "Sculpture"@fr ;
 	bppv:inscription "Sygnowana na dole po lewej: Boleslaw Biegas."@pl , "Signed at lower left: Boleslaw Biegas."@en , "Signée en bas à gauche : Boleslaw Biegas."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Magazyn dzieł sztuki | Biblioteka Polska w Paryżu"@pl , "Art storage | Polish Library in Paris"@en , "Réserve des œuvres d’art | Bibliothèque Polonaise de Paris"@fr ;
 	schema:citation "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -340,7 +338,7 @@ bpp:THL.BPP.Rz.246 schema:identifier "THL.BPP.Rz.246" , "206facf3-d5ea-59a6-a389
 	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
 	schema:keywords "Miłość"@pl , "Śmierć"@pl , "Rzeźba"@pl , "Alegoria"@pl , "Love"@en , "Death"@en , "Sculpture"@en , "Allegory"@en , "Amour"@fr , "Mort"@fr , "Sculpture"@fr , "Allégorie"@fr ;
 	bppv:inscription "Sygnowana u dołu po lewej stronie podpis: B. Biegas; usytuowana, datowana i zatytułowana na dole po prawej: Paryż r. 1902 / Miłość / śmierci."@pl , "Signed at lower left: B. Biegas; located, dated and titled at lower right: Paryż r. 1902 / Miłość / śmierci."@en , "Signée en bas à gauche : B. Biegas ; située, datée et titrée en bas à droite : Paryż r. 1902 / Miłość / śmierci."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Muzeum Mazowieckie w Płocku (depozyt THLu)"@pl , "Mazovian Museum in Płock (THLu deposit)"@en , "Musée Mazovien de Płock (dépôt de la THLu)"@fr ;
 	schema:citation "Boleslas Biegas. Sculpteur, Paris, 1902, s. 9" , "Howley John, Frozen Nightmares, Cosmopolitan Magazine, New York, 1906, N. 1, s. 16" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paris: Trianon de Bagatelle, 1992, s. 53." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -368,7 +366,7 @@ bpp:THL.BPP.Rz.262 schema:identifier "THL.BPP.Rz.262" , "9a55c795-8356-534e-988a
 	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
 	schema:keywords "Alegoria"@pl , "Ziemia"@pl , "Rzeźba"@pl , "Allegory"@en , "Earth"@en , "Sculpture"@en , "Allégorie"@fr , "Terre"@fr , "Sculpture"@fr ;
 	bppv:inscription "Sygnowana, zatytułowana, sytuowana i datowana na dole pośrodku: Bolesław Biegas. Ziemia. Paris. 1902."@pl , "Signed, titled, located and dated at lower centre: Bolesław Biegas. Ziemia. Paris. 1902."@en , "Signée, titrée, située et datée en bas au centre : Bolesław Biegas. Ziemia. Paris. 1902."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Muzeum Mazowieckie w Płocku (depozyt THLu)"@pl , "Mazovian Museum in Płock (THLu deposit)"@en , "Musée Mazovien de Płock (dépôt de la THLu)"@fr ;
 	schema:citation "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992 (katalog wystawy)." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -395,7 +393,7 @@ bpp:THL.BPP.Rz.358 schema:identifier "THL.BPP.Rz.358" , "8238e070-e5ae-5fb5-9971
 	schema:artMedium "odlew"@pl , "patynowanie"@pl , "casting"@en , "patination"@en , "moulage"@fr , "patinage"@fr ;
 	schema:keywords "Pałac"@pl , "Magia"@pl , "Rzeźba"@pl , "Palace"@en , "Magic"@en , "Sculpture"@en , "Palais"@fr , "Magie"@fr , "Sculpture"@fr ;
 	bppv:inscription "Sygnowana i datowana u dołu po prawej: B. Biegas, 1902."@pl , "Signed and dated at lower right: B. Biegas, 1902."@en , "Signée et datée en bas à droite : B. Biegas, 1902."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Biblioteka Polska w Paryżu"@pl , "Polish Library in Paris"@en , "Bibliothèque Polonaise de Paris"@fr ;
 	schema:citation "Szymański Jan, Inwentarz N. 133, Fasada domu przyszłości." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -414,12 +412,12 @@ bpp:THL.BPP.Rz.21 schema:identifier "THL.BPP.Rz.21" , "e881a7fd-8afe-50c6-ac1f-2
 	a schema:Sculpture ;
 	schema:artform "rzeźba"@pl , "sculpture"@en , "sculpture"@fr ;
 	schema:name "Czarodziejski pałac (épreuve d'artiste)"@pl , "Enchanted Palace (artist's proof)"@en , "Palais enchanté (épreuve d’artiste)"@fr ;
-	schema:description "Odlew rzeźby Bolesława Biegasa, której oryginał wykonano w 1902 r.; wykonany dla Biblioteki Polskiej w Paryżu w paryskiej odlewni Susse w 1993 r."@pl , "Cast of a sculpture by Bolesław Biegas whose original was made in 1902; produced for the Polish Library in Paris at the Susse foundry in Paris in 1993."@en , "Fonte d’une sculpture de Bolesław Biegas dont l’original a été réalisé en 1902 ; produite pour la Bibliothèque Polonaise de Paris à la fonderie Susse à Paris en 1993."@fr ;
+	schema:description "Odlew rzeźby Bolesława Biegasa, której oryginał wykonano w 1902 r.; wykonany dla Biblioteki Polskiej w Paryżu w paryskiej odlewni Susse w 1993 r."@pl , "Cast of a sculpture by Bolesław Biegas whose original was made in 1902; produced for the Polish Library in Paris at the Susse foundry in Paris in 1993."@en , "Fonte d’une sculpture de Boleslas Biegas dont l’original a été réalisé en 1902 ; produite pour la Bibliothèque Polonaise de Paris à la fonderie Susse à Paris en 1993."@fr ;
 	schema:material "brąz"@pl , "bronze"@en , "bronze"@fr ;
 	schema:artMedium "patynowanie"@pl , "patination"@en , "patinage"@fr ;
 	schema:keywords "Pałac"@pl , "Magia"@pl , "Architektura"@pl , "Rzeźba"@pl , "Palace"@en , "Magic"@en , "Architecture"@en , "Sculpture"@en , "Palais"@fr , "Magie"@fr , "Architecture"@fr , "Sculpture"@fr ;
 	bppv:inscription "Sygnowana u dołu po lewej stronie: B. Biegas; u dołu po prawej adnotacja: Bolesław / Biegas / 1902 / Epreuve de la Bibliothèque / Polonaise; na odwrocie: Susse Fondeur Paris."@pl , "Signed at lower left: B. Biegas; at lower right an annotation: Bolesław / Biegas / 1902 / Epreuve de la Bibliothèque / Polonaise; on the reverse: Susse Fondeur Paris."@en , "Signée en bas à gauche : B. Biegas ; en bas à droite une annotation : Bolesław / Biegas / 1902 / Epreuve de la Bibliothèque / Polonaise ; au revers : Susse Fondeur Paris."@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Biblioteka Polska w Paryżu"@pl , "Polish Library in Paris"@en , "Bibliothèque Polonaise de Paris"@fr ;
 	schema:citation "Domański Michał, Z zagadnień treści i formy rzeźby Bolesława Biegasa do 1914 roku, Biuletyn Historii Sztuki, Warszawa, 1970, nr 3/4, s. 331, il. nr 11" , "Deryng Xavier, Boleslas Biegas. Sculptures-Peintures, Paryż, Trianon de Bagatelle, 1992." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
@@ -443,7 +441,7 @@ bpp:THL.BPP.Rz.302 schema:identifier "THL.BPP.Rz.302" , "8b970a86-5cfe-5c4c-ac59
 	schema:artMedium "odlew"@pl , "casting"@en , "moulage"@fr ;
 	schema:keywords "Czary"@pl , "Świątynia"@pl , "Rzeźba"@pl , "Magic"@en , "Temple"@en , "Sculpture"@en , "Magie"@fr , "Temple"@fr , "Sculpture"@fr ;
 	bppv:inscription "brak inskrypcji w fiszce"@pl , "no inscription in the record"@en , "aucune inscription dans la fiche"@fr ;
-	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Bolesław Biegas (1954)"@fr ;
+	dcterms:provenance "Spuścizna Bolesława Biegasa (1954)"@pl , "Estate of Bolesław Biegas (1954)"@en , "Succession de Boleslas Biegas (1954)"@fr ;
 	bppv:currentLocation "Musée des Beaux-Arts w Lyonie (inv. D 2009.4.2, depozyt THLu)"@pl , "Musée des Beaux-Arts de Lyon (inv. D 2009.4.2, THLu deposit)"@en , "Musée des Beaux-Arts de Lyon (inv. D 2009.4.2, dépôt de la THLu)"@fr ;
 	schema:citation "Sculptures du XVIIe au XX siècle, Musée des Beaux-Arts de Lyon, Lyon, 2017, nr kat. 197, s. 407–408." ;
 	schema:isPartOf bpp:collection\/boleslaw-biegas-collection ;
