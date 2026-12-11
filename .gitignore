@@ -4,3 +4,5 @@ __pycache__/
 # źródła robocze (dane osobowe, kolumny wewnętrzne, pliki master) – publikujemy tylko wynik build.py
 scans/
 *.csv
+# katalog archiwum w PDF zostaje lokalnie – publikujemy tylko skrypty i wyniki
+retro_archiwa/*.pdf
