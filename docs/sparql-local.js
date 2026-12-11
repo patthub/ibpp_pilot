@@ -8,7 +8,8 @@
     await ox.default();
     const store = new ox.Store();
     // no-cache = pytaj serwer o zmiany (ETag); bez tego po aktualizacji danych przeglądarka pokazuje stare
-    store.load(await (await realFetch("data/objects.ttl", { cache: "no-cache" })).text(), { format: "text/turtle" });
+    for (const f of ["data/objects.ttl", "data/archives.ttl"]) // = docs/data/*.ttl w server.py
+      store.load(await (await realFetch(f, { cache: "no-cache" })).text(), { format: "text/turtle" });
     return store;
   })();
 

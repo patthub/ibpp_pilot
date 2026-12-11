@@ -19,6 +19,15 @@ brew install vips                       # cięcie kafli IIIF
 git add docs && git commit -m "dane" && git push   # Pages publikuje docs/ po pushu
 ```
 
+Katalog archiwum (retrokonwersja drukowanego katalogu, PDF trzymany lokalnie, poza repo):
+
+```sh
+cd retro_archiwa
+python3 segment.py "BPP TOME 09 1706-1881.docx.pdf"   # → units.jsonl + report.txt (wymaga pdftohtml z poppler)
+python3 test_segment.py
+../.venv/bin/python to_rdf.py                          # → docs/data/archives.ttl (jednostki + zawartość)
+```
+
 Podgląd lokalny: `python3 -m http.server -d docs` albo `.venv/bin/python server.py`.
 
 Języki interfejsu (PL/EN/FR, `?lang=`): słownik `I18N` w `docs/app.js`; w HTML teksty oznaczone `data-i18n`. Metadane biorą język z tagów `@pl/@en/@fr` w danych, a gdy tłumaczenia brak, pokazują kolejny język.

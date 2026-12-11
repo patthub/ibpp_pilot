@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="inst">Instytut Biblioteka Polska w Paryżu</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
 </head>
 <body>
@@ -40,6 +40,7 @@
     <div class="record-body" id="record-body">
       <div class="record-main">
         <section class="block" id="desc-block"><h2 class="label" data-i18n="description">Opis</h2><p class="lead" id="lead"></p></section>
+        <section class="block" id="contents-block" hidden><h2 class="label" data-i18n="contents">Zawartość</h2><ol class="contents" id="contents"></ol></section>
         <section class="block" id="facts-block"><h2 class="label" data-i18n="details">Szczegóły</h2><dl class="details" id="facts"></dl></section>
       </div>
       <aside class="record-side">
@@ -72,11 +73,11 @@
   </div>
 </footer>
 
-<script src="sparql-local.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="sparql-local.js?v=5"></script>
+<script src="app.js?v=5"></script>
 <script>
 // pokazane gdzie indziej niż w „Szczegółach”
-const HIDDEN = new Set(["rdf:type", "schema:name", "schema:description", "schema:associatedMedia", "schema:thumbnailUrl", "schema:identifier", "owl:sameAs"]);
+const HIDDEN = new Set(["rdf:type", "schema:name", "schema:description", "schema:associatedMedia", "schema:thumbnailUrl", "schema:identifier", "owl:sameAs", "schema:hasPart"]);
 // użytkownik wybiera viewer (?viewer=…); skrypt ładuje się dopiero po wyborze
 const VIEWERS = {
   mirador: {
@@ -116,11 +117,14 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
 (async () => {
   if (/[<>"{}|\\^`\s]/.test(uri)) throw new Error(t("errInvalid")); // uri trafia do zapytania
 
-  const [out, inc, more] = await Promise.all([
+  const [out, inc, more, parts] = await Promise.all([
     sparql(`SELECT ?p ?o (SAMPLE(?l) AS ?ol) WHERE { <${uri}> ?p ?o ${labelOf("?o", "l")} } GROUP BY ?p ?o ORDER BY ?p`),
     sparql(`SELECT ?s ?p ${CARD_VARS} WHERE { ?s ?p <${uri}> ${CARD_WHERE} } GROUP BY ?s ?p ORDER BY DESC(BOUND(?thumb)) ?id LIMIT 500`),
     // inne obiekty tego samego twórcy
     sparql(`SELECT ?s ?by ${CARD_VARS} WHERE { <${uri}> schema:creator ?by . ?s schema:creator ?by ; schema:identifier [] . FILTER(?s != <${uri}>) ${CARD_WHERE} } GROUP BY ?s ?by ORDER BY DESC(BOUND(?thumb)) ?id LIMIT 12`),
+    // zawartość jednostki archiwalnej w kolejności z katalogu
+    sparql(`SELECT ?c ?path ?name ?leaves WHERE { <${uri}> schema:hasPart ?c . ?c bppv:position ?pos
+      OPTIONAL { ?c bppv:path ?path } OPTIONAL { ?c schema:name ?name } OPTIONAL { ?c bppv:leaves ?leaves } } ORDER BY ?pos`),
   ]);
   if (!out.length && !inc.length) throw new Error(t("errMissing"));
   const by = Object.groupBy(out, r => curie(r.p));
@@ -133,7 +137,8 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   const creators = by["schema:creator"] || [];
   const date = text("schema:dateCreated")[0];
   const manifest = by["schema:associatedMedia"]?.[0]?.o;
-  $("kind").textContent = sig ? t("kindObject") : kind;
+  const unit = (by["rdf:type"] || []).some(r => curie(r.o) === "schema:ArchiveComponent");
+  $("kind").textContent = unit ? t("kindUnit") : sig ? t("kindObject") : kind;
   $("crumb").textContent = kind || t("record");
   $("title").textContent = title;
   document.title = `${title} – ${t("inst")}`;
@@ -153,6 +158,11 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   $("facts").innerHTML = order.map(p =>
     `<div><dt>${esc(FIELDS[p] || curie(p))}</dt><dd>${pickLang(by[p]).map(r => value(p, r)).join(p === "schema:keywords" ? " " : ", ")}</dd></div>`).join("");
   $("facts-block").hidden = !order.length;
+
+  // zawartość: wcięcie wg głębokości ścieżki (Tom I/II/3 → 3 poziomy)
+  $("contents").innerHTML = parts.map(r => `<li style="--depth:${r.path ? r.path.split("/").length - 1 : 0}">
+    ${r.path ? `<span class="sig">${esc(r.path.split("/").pop())}</span> ` : ""}${esc(r.name || "")}${r.leaves ? ` <span class="muted">k. ${esc(r.leaves)}</span>` : ""}</li>`).join("");
+  $("contents-block").hidden = !parts.length;
 
   // cytowanie (tylko obiekty z sygnaturą)
   if (sig) {
@@ -225,7 +235,7 @@ const permalink = location.origin + location.pathname + "?id=" + encodeURICompon
   // graf sąsiedztwa: węzły = IRI (literały są w szczegółach)
   const color = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const nodes = new Map([[uri, title]]), edges = [];
-  const SKIP = new Set(["rdf:type", "schema:associatedMedia", "schema:thumbnailUrl"]);
+  const SKIP = new Set(["rdf:type", "schema:associatedMedia", "schema:thumbnailUrl", "schema:hasPart"]); // zawartość jest w liście wyżej
   for (const r of out) if (/^https?:/.test(r.o) && !SKIP.has(curie(r.p))) { nodes.set(r.o, r.ol || sourceName(r.o)); edges.push([uri, r.o, r.p]); }
   for (const r of inc) { nodes.set(r.s, titleOf(r)); edges.push([r.s, uri, r.p]); }
   if (!edges.length) return ($("graph-section").hidden = true);
