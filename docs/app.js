@@ -51,12 +51,12 @@ const I18N = {
       "schema:isPartOf": "Kolekcja", "schema:identifier": "Sygnatura", "schema:holdingArchive": "Właściciel", "schema:provider": "Udostępnia",
       "bppv:inscription": "Inskrypcja", "dcterms:provenance": "Proweniencja", "bppv:currentLocation": "Lokalizacja", "schema:citation": "Bibliografia",
       "schema:license": "Prawa", "owl:sameAs": "Zobacz też",
-      "schema:materialExtent": "Opis fizyczny", "bppv:leafCount": "Liczba kart", "bppv:path": "Pozycja", "bppv:leaves": "Karty", "schema:temporalCoverage": "Daty",
+      "schema:materialExtent": "Opis fizyczny", "bppv:leafCount": "Liczba kart", "bppv:path": "Pozycja", "bppv:leaves": "Karty", "schema:mentions": "Osoby i instytucje", "schema:temporalCoverage": "Daty",
     },
     inverse: {
       "schema:creator": "Dzieła", "schema:about": "Obiekty na ten temat", "schema:isPartOf": "Obiekty w kolekcji",
       "schema:locationCreated": "Powstałe w tym miejscu", "schema:holdingArchive": "Obiekty w zbiorach", "schema:provider": "Udostępniane obiekty",
-      "schema:hasPart": "Wchodzi w skład",
+      "schema:hasPart": "Wchodzi w skład", "schema:mentions": "Wzmiankowane w jednostkach",
     },
     types: {
       "schema:Sculpture": "Rzeźba", "schema:Painting": "Obraz", "schema:Photograph": "Fotografia", "schema:Manuscript": "Rękopis",
@@ -94,12 +94,12 @@ const I18N = {
       "schema:isPartOf": "Collection", "schema:identifier": "Shelfmark", "schema:holdingArchive": "Owner", "schema:provider": "Provided by",
       "bppv:inscription": "Inscription", "dcterms:provenance": "Provenance", "bppv:currentLocation": "Current location", "schema:citation": "Bibliography",
       "schema:license": "Rights", "owl:sameAs": "See also",
-      "schema:materialExtent": "Physical description", "bppv:leafCount": "Number of leaves", "bppv:path": "Item", "bppv:leaves": "Leaves", "schema:temporalCoverage": "Dates",
+      "schema:materialExtent": "Physical description", "bppv:leafCount": "Number of leaves", "bppv:path": "Item", "bppv:leaves": "Leaves", "schema:mentions": "People and institutions", "schema:temporalCoverage": "Dates",
     },
     inverse: {
       "schema:creator": "Works", "schema:about": "Objects on this subject", "schema:isPartOf": "Objects in the collection",
       "schema:locationCreated": "Created here", "schema:holdingArchive": "Objects held", "schema:provider": "Objects provided",
-      "schema:hasPart": "Part of",
+      "schema:hasPart": "Part of", "schema:mentions": "Mentioned in",
     },
     types: {
       "schema:Sculpture": "Sculpture", "schema:Painting": "Painting", "schema:Photograph": "Photograph", "schema:Manuscript": "Manuscript",
@@ -137,12 +137,12 @@ const I18N = {
       "schema:isPartOf": "Collection", "schema:identifier": "Cote", "schema:holdingArchive": "Propriétaire", "schema:provider": "Mis à disposition par",
       "bppv:inscription": "Inscription", "dcterms:provenance": "Provenance", "bppv:currentLocation": "Localisation", "schema:citation": "Bibliographie",
       "schema:license": "Droits", "owl:sameAs": "Voir aussi",
-      "schema:materialExtent": "Description physique", "bppv:leafCount": "Nombre de feuillets", "bppv:path": "Article", "bppv:leaves": "Feuillets", "schema:temporalCoverage": "Dates",
+      "schema:materialExtent": "Description physique", "bppv:leafCount": "Nombre de feuillets", "bppv:path": "Article", "bppv:leaves": "Feuillets", "schema:mentions": "Personnes et institutions", "schema:temporalCoverage": "Dates",
     },
     inverse: {
       "schema:creator": "Œuvres", "schema:about": "Objets sur ce sujet", "schema:isPartOf": "Objets de la collection",
       "schema:locationCreated": "Créés en ce lieu", "schema:holdingArchive": "Objets conservés", "schema:provider": "Objets mis à disposition",
-      "schema:hasPart": "Fait partie de",
+      "schema:hasPart": "Fait partie de", "schema:mentions": "Mentionné dans",
     },
     types: {
       "schema:Sculpture": "Sculpture", "schema:Painting": "Peinture", "schema:Photograph": "Photographie", "schema:Manuscript": "Manuscrit",
