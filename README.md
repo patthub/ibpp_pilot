@@ -25,7 +25,7 @@ Katalog archiwum (retrokonwersja drukowanego katalogu, PDF trzymany lokalnie, po
 cd retro_archiwa
 python3 segment.py "BPP TOME 09 1706-1881.docx.pdf"   # → units.jsonl + report.txt (wymaga pdftohtml z poppler)
 python3 test_segment.py
-../.venv/bin/python to_rdf.py                          # → docs/data/archives.ttl (jednostki + zawartość)
+../.venv/bin/python to_rdf.py   # → docs/data/archives.ttl (jednostki, zawartość, wzmianki) + indeks.tsv (nazwy do przeglądu)
 ```
 
 Podgląd lokalny: `python3 -m http.server -d docs` albo `.venv/bin/python server.py`.
