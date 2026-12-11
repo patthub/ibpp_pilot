@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrokonwersja katalogu archiwum – dokumentacja</title>
+<link rel="stylesheet" href="style.css?v=7">
+<style>
+.doc { max-width: 860px; padding-bottom: 64px; }
+.doc h2 { font-size: 1.35rem; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.doc h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+.doc p, .doc li { line-height: 1.6; }
+.doc ul, .doc ol { padding-left: 1.3em; }
+.doc pre { background: var(--plate); border: 1px solid var(--hair); padding: 12px 14px; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
+.doc table { font-size: .9rem; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--hair); }
+.doc td code { white-space: nowrap; }
+.doc .tbl { overflow-x: auto; }
+.doc figure { margin: 16px 0; }
+.doc figure .tbl svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.doc figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.doc svg text { font-family: var(--mono, ui-monospace, monospace); font-size: 12px; fill: currentColor; }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a href="./" class="wordmark"><img src="img/logo-ibpp.png" alt="Instytut Biblioteka Polska w Paryżu" width="166" height="64"></a>
+  <nav class="site-nav"><a href="./"><span data-i18n="navCollections">Zbiory</span></a><a href="sparql.html"><span data-i18n="navOpenData">Dane otwarte</span></a></nav>
+</div></header>
+
+<main class="wrap doc">
+  <div class="page-head">
+    <p class="label">Dokumentacja</p>
+    <h1>Retrokonwersja katalogu archiwum</h1>
+    <p>Skrypty w katalogu <code>retro_archiwa/</code> repozytorium przetwarzają drukowany katalog rękopisów (PDF) na dane strukturalne i RDF ładowane przez tę stronę. Dokument opisuje stan dla tomu 9 (sygnatury BPP 1706–1881).</p>
+  </div>
+
+  <h2 id="pliki">Pliki</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Plik</th><th>Opis</th></tr></thead>
+    <tbody>
+      <tr><td><code>retro_archiwa/segment.py</code></td><td>PDF → <code>units.jsonl</code>, <code>report.txt</code></td></tr>
+      <tr><td><code>retro_archiwa/test_segment.py</code></td><td>test parsowania struktury na fragmentach katalogu, bez PDF</td></tr>
+      <tr><td><code>retro_archiwa/to_rdf.py</code></td><td><code>units.jsonl</code> → <code>docs/data/archives.ttl</code>, <code>retro_archiwa/indeks.tsv</code></td></tr>
+      <tr><td><code>retro_archiwa/units.jsonl</code></td><td>jednostki archiwalne, jeden obiekt JSON na linię</td></tr>
+      <tr><td><code>retro_archiwa/report.txt</code></td><td>wynik walidacji</td></tr>
+      <tr><td><code>retro_archiwa/indeks.tsv</code></td><td>indeks nazw osób i instytucji</td></tr>
+      <tr><td><code>docs/data/archives.ttl</code></td><td>dane RDF (Turtle) dla strony i serwera LOD</td></tr>
+    </tbody>
+  </table></div>
+  <p>PDF katalogu nie jest w repozytorium (<code>.gitignore</code>: <code>retro_archiwa/*.pdf</code>).</p>
+
+  <h2 id="wymagania">Wymagania</h2>
+  <ul>
+    <li>Python 3.10+</li>
+    <li><code>pdftohtml</code> z pakietu poppler (<code>brew install poppler</code>, <code>apt install poppler-utils</code>)</li>
+    <li>dla <code>to_rdf.py</code>: środowisko <code>.venv</code> z <code>pyoxigraph</code> (<code>requirements.txt</code>, to samo co dla <code>build.py</code>)</li>
+  </ul>
+
+  <h2 id="uzycie">Użycie</h2>
+<pre>cd retro_archiwa
+python3 segment.py "BPP TOME 09 1706-1881.docx.pdf"   # units.jsonl, report.txt
+python3 test_segment.py                               # wypisuje "ok"
+../.venv/bin/python to_rdf.py                         # docs/data/archives.ttl, indeks.tsv</pre>
+  <p>Po zmianie danych: commit <code>docs/data/archives.ttl</code> i push do <code>main</code>; GitHub Pages publikuje katalog <code>docs/</code>.</p>
+
+  <h2 id="przeplyw">Przepływ danych</h2>
+  <figure>
+    <div class="tbl">
+    <svg viewBox="0 0 980 250" role="img" aria-label="PDF, pdftohtml, segment.py, units.jsonl i report.txt; units.jsonl, to_rdf.py, archives.ttl i indeks.tsv; archives.ttl ładowany przez sparql-local.js i server.py.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor">
+        <rect x="10" y="20" width="130" height="44"/><rect x="190" y="20" width="150" height="44"/><rect x="390" y="20" width="170" height="44"/>
+        <rect x="610" y="10" width="150" height="34"/><rect x="610" y="52" width="150" height="34"/>
+        <rect x="610" y="140" width="150" height="44"/><rect x="810" y="120" width="160" height="34"/><rect x="810" y="170" width="160" height="34"/>
+        <rect x="390" y="190" width="170" height="44"/><rect x="190" y="190" width="150" height="44"/>
+      </g>
+      <text x="22" y="47">katalog .pdf</text>
+      <text x="202" y="47">pdftohtml -xml</text>
+      <text x="402" y="47">segment.py</text>
+      <text x="622" y="32">units.jsonl</text>
+      <text x="622" y="74">report.txt</text>
+      <text x="622" y="167">to_rdf.py</text>
+      <text x="822" y="142">archives.ttl</text>
+      <text x="822" y="192">indeks.tsv</text>
+      <text x="402" y="217">sparql-local.js</text>
+      <text x="202" y="217">server.py</text>
+      <g stroke="currentColor" fill="none" marker-end="url(#a)">
+        <line x1="140" y1="42" x2="186" y2="42"/><line x1="340" y1="42" x2="386" y2="42"/>
+        <line x1="560" y1="34" x2="606" y2="28"/><line x1="560" y1="50" x2="606" y2="66"/>
+        <line x1="685" y1="44" x2="685" y2="136"/>
+        <line x1="760" y1="155" x2="806" y2="140"/><line x1="760" y1="170" x2="806" y2="185"/>
+        <path d="M890 154 V164 H850 V250 H475 V238"/>
+        <path d="M850 250 H265 V238"/>
+      </g>
+    </svg>
+    </div>
+    <figcaption><code>sparql-local.js</code> ładuje <code>objects.ttl</code> i <code>archives.ttl</code> do Oxigraph (WASM) w przeglądarce. <code>server.py</code> ładuje wszystkie pliki <code>docs/data/*.ttl</code>.</figcaption>
+  </figure>
+
+  <h2 id="segment">segment.py</h2>
+
+  <h3>Odczyt PDF</h3>
+  <p><code>lines_of(pdf)</code> uruchamia <code>pdftohtml -xml -i -stdout</code> i zwraca listę par <code>(styl, tekst)</code>. Fragmenty <code>&lt;text&gt;</code> o tej samej współrzędnej <code>top</code> (różnica do 3 px) tworzą jedną linię; przerwa w poziomie między fragmentami daje spację. Styl: <code>b</code> (pogrubienie), <code>i</code> (kursywa), <code>r</code> (zwykły), łączone dla linii mieszanych, np. <code>bi</code>. Usuwane są znaki zero-width z eksportu Google Docs.</p>
+  <p><code>pdftotext</code> nie jest używany: nie podaje kroju pisma i w kilku miejscach zmienia kolejność linii.</p>
+
+  <h3>Segmentacja</h3>
+  <p><code>segment(lines)</code> przechodzi linie po kolei. Stany jednostki: nagłówek → tytuł → treść.</p>
+  <ul>
+    <li>Linia <code>BPP NNNN-NNNN</code> to nagłówek sekcji; tekst między sekcją a pierwszą jednostką (wstęp, indeks) jest pomijany.</li>
+    <li>Linia zaczynająca się od numeru (opcjonalnie z <code>BPP</code>) otwiera jednostkę, jeśli numer jest o 1–3 większy od poprzedniego. Numer większy o 100 od oczekiwanego jest traktowany jako błąd druku (pole <code>note</code>, np. „wydrukowano 1946”).</li>
+    <li>Nagłówek fizyczny: reszta linii sygnatury oraz kolejne linie w kursywie. W części bez krojów (od BPP 1834) także linie zaczynające się od <code>Listów</code>, <code>Szt.</code>, <code>K. N</code> lub od małej litery.</li>
+    <li>Tytuł: kolejne linie pogrubione. W części bez krojów: pierwsza linia i jej kontynuacja (zaczyna się małą literą albo jest jednym słowem). Linia z oznaczeniem hierarchii (<code>Tom</code>, <code>I.</code>, <code>1.</code>, <code>–</code>) kończy tytuł.</li>
+    <li>Linia <code>akc. …</code> zamyka jednostkę (pole <code>accession</code>). Linia „Archiwum …” bezpośrednio przed nią (czasem złamana na dwie) trafia do pola <code>archive</code>.</li>
+    <li>Numery stron (1–3 cyfry w osobnej linii) są pomijane.</li>
+  </ul>
+
+  <h3>Nagłówek fizyczny</h3>
+  <p><code>parse_header(h)</code> wyciąga pola opcjonalne: <code>languages</code>, <code>dates</code>, <code>dimensions_cm</code> i <code>dimensions_max</code> („i mniej”), <code>leaves</code>, <code>volumes_leaves</code>. Zapisy liczby kart: <code>K. 120</code>, <code>K. 418 (150+113+155)</code>, <code>K. 108 +117</code> (wtedy <code>leaves</code> to suma tomów). Pełny tekst zostaje w <code>raw</code>.</p>
+
+  <h3>Struktura treści</h3>
+  <p><code>structure(body)</code> dzieli treść na pozycje według początku linii:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Poziom</th><th>Wzorzec</th><th>Przykład</th></tr></thead>
+    <tbody>
+      <tr><td><code>tom</code></td><td><code>Tom</code> + liczba rzymska</td><td>Tom II</td></tr>
+      <tr><td><code>I</code></td><td>liczba rzymska z kropką albo przed wielką literą</td><td>II. Inne materiały biograficzne:</td></tr>
+      <tr><td><code>1</code></td><td>1–2 cyfry z kropką</td><td>3. Rosyjski paszport…</td></tr>
+      <tr><td><code>–</code></td><td>półpauza lub łącznik na początku linii</td><td>– Alvard Julien, …</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pauza <code>—</code> na początku linii w środku jednostki jest separatorem wpisów, nie nowym punktem. Linie bez oznaczenia są dalszym ciągiem bieżącej pozycji; tekst przed pierwszą pozycją ma rodzaj <code>intro</code>. Ścieżka <code>path</code> składa się z etykiet przodków, np. <code>Tom II/I/3</code>.</p>
+  <p><code>entries(text)</code> dzieli tekst pozycji na wpisy na półpauzach i pauzach otoczonych spacjami. Fragment bez <code>k.</code> jest doklejany do następnego (np. „L'Union – Compagnie…” zostaje jednym opisem). Jeśli powstał więcej niż jeden wpis, podział jest powtarzany z dodatkową regułą: nowa linia zaczynająca się wielką literą po linii zakończonej kropką rozpoczyna wpis. Tekst do pierwszego dwukropka bez odwołania do kart staje się wstępem pozycji (<code>text</code>).</p>
+  <p><code>facts(text)</code> wyciąga z pozycji lub wpisu: zakresy kart <code>leaves</code> (<code>k. 1-10</code>, <code>k 4</code>, <code>k. 2v</code>), lata <code>years</code> (min i max z zakresu 1800–2029), <code>count</code> z „(n)”, <code>undated</code> dla „b.d.”/„bd”. Wpis dostaje <code>head</code>: tekst przed pierwszą datą, „b.d.” albo odwołaniem do kart.</p>
+
+  <h3>Walidacja</h3>
+  <p><code>validate(units)</code> zapisuje do <code>report.txt</code>:</p>
+  <ul>
+    <li>liczbę jednostek i brakujące sygnatury w ciągu,</li>
+    <li>sygnatury wydrukowane z błędem,</li>
+    <li>jednostki bez rozpoznanego tytułu,</li>
+    <li>brak liczby kart w nagłówku,</li>
+    <li>niezgodność liczby kart z sumą tomów,</li>
+    <li>numer karty w treści większy niż liczba kart w nagłówku (lub tomu).</li>
+  </ul>
+
+  <h2 id="units">Format units.jsonl</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Pole</th><th>Typ</th><th>Opis</th></tr></thead>
+    <tbody>
+      <tr><td><code>sig</code></td><td>string</td><td>sygnatura, np. <code>BPP 1706</code></td></tr>
+      <tr><td><code>section</code></td><td>string | null</td><td>zakres sekcji tomu, np. <code>BPP 1706-1742</code></td></tr>
+      <tr><td><code>line</code></td><td>int</td><td>numer linii w wyniku <code>lines_of</code></td></tr>
+      <tr><td><code>note</code></td><td>string</td><td>uwaga o błędzie sygnatury (opcjonalne)</td></tr>
+      <tr><td><code>physical</code></td><td>object</td><td>pola z <code>parse_header</code></td></tr>
+      <tr><td><code>title</code></td><td>string</td><td>tytuł, pusty gdy nie rozpoznano</td></tr>
+      <tr><td><code>items</code></td><td>array</td><td>pozycje: <code>path</code>, <code>kind</code>, <code>text</code>, <code>leaves</code>, <code>years</code>, <code>count</code>, <code>undated</code>, <code>entries</code></td></tr>
+      <tr><td><code>items[].entries</code></td><td>array</td><td>wpisy: <code>text</code>, <code>head</code>, <code>leaves</code>, <code>years</code>, <code>count</code>, <code>undated</code></td></tr>
+      <tr><td><code>body</code></td><td>string</td><td>surowa treść jednostki</td></tr>
+      <tr><td><code>accession</code></td><td>string</td><td>numery akcesji ze stopki</td></tr>
+      <tr><td><code>archive</code></td><td>string</td><td>nazwa archiwum (fondu) ze stopki</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rdf">to_rdf.py</h2>
+  <p>Importuje <code>BASE</code>, przestrzenie nazw i funkcje <code>add</code>, <code>entity</code>, <code>slug</code> z <code>build.py</code>, więc węzły wspólne (np. <code>agent/Q2909319</code>) są tymi samymi URI co w <code>objects.ttl</code>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Źródło</th><th>RDF</th></tr></thead>
+    <tbody>
+      <tr><td>jednostka</td><td><code>bpp:BPP.1706 a schema:ArchiveComponent</code></td></tr>
+      <tr><td><code>sig</code></td><td><code>schema:identifier</code></td></tr>
+      <tr><td><code>title</code></td><td><code>schema:name</code> @pl</td></tr>
+      <tr><td><code>physical.dates</code></td><td><code>schema:dateCreated</code></td></tr>
+      <tr><td><code>physical.raw</code></td><td><code>schema:materialExtent</code> @pl</td></tr>
+      <tr><td><code>physical.leaves</code></td><td><code>bppv:leafCount</code> (xsd:integer)</td></tr>
+      <tr><td><code>archive</code></td><td><code>schema:isPartOf</code> → <code>bpp:collection/&lt;slug&gt;</code> (schema:Collection)</td></tr>
+      <tr><td>archiwum Biegasa</td><td><code>schema:about</code> → <code>bpp:agent/Q2909319</code></td></tr>
+      <tr><td>pozycja n</td><td><code>schema:hasPart</code> → <code>bpp:BPP.1706/n</code> (schema:ArchiveComponent)</td></tr>
+      <tr><td>pozycja: kolejność, <code>path</code></td><td><code>bppv:position</code>, <code>bppv:path</code></td></tr>
+      <tr><td>pozycja: tekst i wpisy</td><td><code>schema:name</code> @pl, wpisy łączone „ – ”</td></tr>
+      <tr><td>pozycja: karty, lata</td><td><code>bppv:leaves</code>, <code>schema:temporalCoverage</code></td></tr>
+      <tr><td>nazwa z wpisu</td><td><code>schema:mentions</code> → <code>bpp:name/&lt;slug&gt;</code> (schema:Person lub schema:Organization)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Jednostka bez stopki „Archiwum …” dziedziczy archiwum poprzedniej jednostki z tej samej sekcji.</p>
+  <p>Nazwy są zbierane tylko z pozycji, w których tytuł jednostki albo wstęp pozycji zawiera m.in. „Korespondencja”, „Listy”, „listów”, „Bruliony”, „Wizytówki”, „podpisy”, „wpisów”. Pomijane są <code>NN</code> i notatki typu „K. 25 …”; „X do [Y]” daje X. Typ <code>Organization</code> jest nadawany, gdy nazwa zawiera cudzysłów albo słowo z listy <code>ORG</code> (Galerie, Société, Muzeum, Związek, Towarzystwo, Instytut, Bank, …).</p>
+  <p><code>indeks.tsv</code>: kolumny <code>nazwa</code>, <code>rodzaj</code> (osoba/instytucja), <code>jednostki</code> (sygnatury po przecinku), sortowanie alfabetyczne.</p>
+
+  <h2 id="strona">Strona</h2>
+  <ul>
+    <li>Wyszukiwarka (<code>index.html</code>) pokazuje rekordy z <code>schema:identifier</code>, więc jednostki tak, a pozycje nie. Wyszukiwanie pełnotekstowe obejmuje literały rekordu i węzłów sąsiednich, w tym pozycji i nazw.</li>
+    <li>Strona rekordu (<code>resource.html?id=BPP.1706</code>) wyświetla listę „Zawartość” z <code>schema:hasPart</code> posortowaną po <code>bppv:position</code>, z wcięciem według głębokości <code>bppv:path</code>.</li>
+    <li>Strona nazwy (<code>resource.html?id=name/…</code>) pokazuje jednostki, które ją wzmiankują.</li>
+  </ul>
+
+  <h2 id="wynik">Wynik dla tomu 9</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td>jednostki</td><td>176</td></tr>
+      <tr><td>jednostki z tytułem</td><td>174</td></tr>
+      <tr><td>pozycje</td><td>1698</td></tr>
+      <tr><td>wpisy</td><td>3771</td></tr>
+      <tr><td>nazwy w indeksie</td><td>1753 (1580 osób, 173 instytucje)</td></tr>
+      <tr><td>trójki w <code>archives.ttl</code></td><td>17 472</td></tr>
+      <tr><td>zgłoszenia w <code>report.txt</code></td><td>24 brak liczby kart, 9 karta poza zakresem, 2 błędne sygnatury, 2 brak tytułu</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ograniczenia">Znane ograniczenia</h2>
+  <ul>
+    <li>Wpisy bez separatora w druku nie są rozdzielane (np. BPP 1749: „…k. 8-11 Bailey…”).</li>
+    <li>Nazwy są łączone tylko przy identycznym zapisie; warianty („Ekiert Jan”, „Ekiert J.”) to osobne węzły.</li>
+    <li>Typ osoba/instytucja jest ustalany heurystycznie.</li>
+    <li>Jednostki BPP 1743–1785 nie mają w druku stopki z archiwum i nie są przypisane do kolekcji.</li>
+    <li>URI <code>BPP.1706</code> i domena <code>data.bpp.example</code> są tymczasowe. Jednostki nie mają <code>schema:holdingArchive</code>.</li>
+    <li>Reguły nagłówka i hierarchii są dopasowane do tomu 9.</li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div><strong>Instytut Biblioteka Polska w Paryżu</strong>Bibliothèque Polonaise de Paris</div>
+    <ul><li><a href="./" data-i18n="navCollections">Zbiory</a></li><li><a href="sparql.html" data-i18n="footerSparql">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl" data-i18n="footerDownload">Pobierz dane (Turtle)</a></li><li><a href="retrokonwersja.html" data-i18n="footerRetro">Retrokonwersja katalogu – dokumentacja</a></li></ul>
+    <p data-i18n-html="footerNote">Wersja pilotażowa. Obrazy udostępniane w standardzie <a href="https://iiif.io" target="_blank" rel="noopener">IIIF</a>, metadane jako Linked Open Data.</p>
+  </div>
+</footer>
+<script src="app.js?v=7"></script>
+</body>
+</html>

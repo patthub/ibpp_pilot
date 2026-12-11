@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="homeTitle">Zbiory cyfrowe – Instytut Biblioteka Polska w Paryżu</title>
 <meta name="description" data-i18n-attr="content:metaDesc" content="Zbiory cyfrowe Instytutu Biblioteka Polska w Paryżu: katalog obiektów ze skanami IIIF i otwartymi danymi.">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -51,13 +51,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <div><strong>Instytut Biblioteka Polska w Paryżu</strong>Bibliothèque Polonaise de Paris</div>
-    <ul><li><a href="./" data-i18n="navCollections">Zbiory</a></li><li><a href="sparql.html" data-i18n="footerSparql">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl" data-i18n="footerDownload">Pobierz dane (Turtle)</a></li></ul>
+    <ul><li><a href="./" data-i18n="navCollections">Zbiory</a></li><li><a href="sparql.html" data-i18n="footerSparql">Dane otwarte i SPARQL</a></li><li><a href="data/objects.ttl" data-i18n="footerDownload">Pobierz dane (Turtle)</a></li><li><a href="retrokonwersja.html" data-i18n="footerRetro">Retrokonwersja katalogu – dokumentacja</a></li></ul>
     <p data-i18n-html="footerNote">Wersja pilotażowa. Obrazy udostępniane w standardzie <a href="https://iiif.io" target="_blank" rel="noopener">IIIF</a>, metadane jako Linked Open Data.</p>
   </div>
 </footer>
 
-<script src="sparql-local.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="sparql-local.js?v=7"></script>
+<script src="app.js?v=7"></script>
 <script>
 const P = new URLSearchParams(location.search);
 const q = (P.get("q") || "").trim();
